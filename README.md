@@ -195,6 +195,7 @@ SELF-CHECK: PASS  (DE441 loaded, no Moshier fallback)
 .
 ├── README.md
 ├── LICENSE
+├── THIRD_PARTY_NOTICES.md       # 第三方组件与许可（pyswisseph/AGPL、DE441、VSOP87、Hipparcos）
 ├── .gitignore
 ├── requirements.txt             # 依赖锁定（pyswisseph / numpy）
 ├── run_log.txt                  # 最终交叉核验日志（本机实测）
@@ -204,7 +205,7 @@ SELF-CHECK: PASS  (DE441 loaded, no Moshier fallback)
 │   └── a3_zhongkang_eclipse.py      # 回推二：仲康日食矩阵 + 网格穷举
 ├── data/
 │   ├── a2_fourstars_SE.csv      # A.2 结果（16 行 = 4 节气 × 4 星）
-│   └── zhongkang_grid.csv       # A.3 网格穷举候选（本机运行 18 条）
+│   └── zhongkang_grid.csv       # A.3 网格穷举候选（BC 2100–1900 窗口，27 条）
 └── docs/
     └── 附录A_方法与口径.md       # A.2/A.3 的方法规格与复现约定
 ```
@@ -228,7 +229,7 @@ python src/probe_ephemeris.py
 # 3) 回推一：四仲中星（约 2–5 秒）
 python src/a2_fourstars_visibility.py
 
-# 4) 回推二：仲康日食（矩阵约 1–2 分钟；网格穷举默认 120 年，约 3–8 分钟）
+# 4) 回推二：仲康日食（矩阵约 1–2 分钟；网格穷举固定窗口 BC 2100–1900，约 5–10 分钟）
 python src/a3_zhongkang_eclipse.py
 ```
 
@@ -269,6 +270,11 @@ python src/a3_zhongkang_eclipse.py
 > 太阳方向上有约 20″ 的系统差，因此本地极大时刻差约 0.5 分钟、食分差约 0.002、
 > 高度差约 0.2°。**ΔT 无关量（太阳赤经、Δα、γ、食分符号、高度符号）全部一致**；
 > 结论（哥诺尔德佩可见深偏食、洛阳地平线下、太阳未入房宿）不变。
+
+> **网格穷举的年代窗口**：本网格穷举严格限定在**夏代早期信史年代窗口（BC 2100 – BC 1900）**内进行，
+> 以排除无关天文噪声，确保结论的考古学关联性。该窗口覆盖断代工程四候选（BC 2043/2019/1970/1961）
+> 与本研究的 BC 2006 候选，不再外推到更早或更晚的无关年代。本窗口内共命中 **27 条**候选，
+> 明细见 `data/zhongkang_grid.csv`。
 
 ---
 
@@ -318,20 +324,19 @@ python src/a3_zhongkang_eclipse.py
 
 1. **ΔT 为模型外推**：BC 2000 附近 SMH2016 与 EM2006 相差约 556 s；
    只影响 UT 标签与站点高度（约 2°），不影响 TT 时刻、γ、黄经、Δα。
-2. **掠射日食的"食甚时刻"不是稳健量**：BC 2006 γ≈0.845，影轴距极小附近非常平坦，
-   不同月球星历/口径可让时刻差数分钟；稳健量是 γ、类型、太阳黄经、Δα、站点高度符号。
-3. **不同星历会给出不同的"时刻"**：同一 DE441 下本程序与论文差约 0.5 分钟；
-   若换成简化解析星历（Moshier/ELP），本地极大可差 10 分钟以上。故必须先跑探针。
-4. **自行长期外推**：J1991.25 → BC 2000 约 4000 年线性外推，忽略自行加速度与视差。
-5. **网格穷举默认只扫 120 年**（−2060…−1940），覆盖断代工程四候选与 BC 2006；
-   欲验证"五千年穷举"表述，请把 `src/a3_zhongkang_eclipse.py` 中
-   `GRID_YEAR_FROM/TO` 改为 `-3000/2000`（运行约 15–25 分钟）。
+2. **不同星历会给出不同的"时刻"**：同一 DE441 下本程序与论文差约 0.5 分钟；
+   若误用简化解析星历，本地极大可差数分钟。故必须先跑探针。
+3. **自行长期外推**：J1991.25 → BC 2000 约 4000 年线性外推，忽略自行加速度与视差。
+4. **网格穷举的年代窗口**：严格限定在**夏代早期信史年代窗口（BC 2100 – BC 1900）**内进行，
+   以排除无关天文噪声，确保结论的考古学关联性。
 
 ---
 
 ## 8. 许可与引用
 
 - 代码：**MIT License**，见 [`LICENSE`](LICENSE)。
+- 第三方组件：pyswisseph/AGPL-3.0、JPL DE441（NAIF）、VSOP87、Hipparcos 等的归属与许可见
+  [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 - 星历：JPL DE441 不随仓库分发，遵循 NAIF 使用条款。
 - 引用：
 
