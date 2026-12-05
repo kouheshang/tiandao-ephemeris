@@ -8,6 +8,27 @@
 
 ---
 
+## 0. 口径声明（重要，引用前必读）
+
+> **论文主管线口径**与**本仓库程序输出**是两条不同的计算链路，数值有系统差，**不是算错**：
+>
+> - 论文主管线：VSOP87D 太阳几何位置 + DE441 月球几何位置 + 一阶周年光行差（附录 A）。
+> - 本仓库程序：pyswisseph 读取 DE441 的**视位置**（含光行时、周年光行差）。
+>
+> 同一场 BC 2006 日食：
+>
+> | 量 | 论文主管线口径 | 本仓库程序输出 |
+> |---|---:|---:|
+> | γ | 0.8456 | 0.84457 |
+> | 哥诺尔德佩本地食分 | 0.9703 | 0.9726 |
+> | 太阳真高度 | +15.08° | +14.89° |
+> | 方位（N→E） | 255.24° | 255.41° |
+>
+> 下文第 1 节"核心结论"引用的是**论文主管线口径**；第 5 节"复现结果摘要"同时列出两者。
+> 单独截图引用时请保留本声明，避免把论文值误当成本程序的输出值。
+
+---
+
 ## 1. 项目背景
 
 论文的核心论证依赖两个可以纯数理复算的天文事实（附录 A.2、A.3）：
@@ -23,7 +44,7 @@
 
 本仓库即这两项回推的**独立、可逐行复算的实现**，并与论文附录 A 公布值自动比对。
 
-### 论文核心结论（工作假说）
+### 论文核心结论（工作假说；以下数值均为**论文主管线口径**）
 
 - **四仲中星**：在 BC 2000 的 IAU 2006 岁差坐标下，四颗距星在各自节气的黄昏带中点
   时角为 **+9.1°、+19.3°、+12.9°、−8.7°**（其余三个非当季星 |HA| 均 > 57°），
@@ -49,13 +70,14 @@
 |---|---|---|
 | Python | 3.11.9 | 3.10+ 可用；3.13 可能无 pyswisseph 预编译轮子 |
 | pyswisseph | 2.10.3.2 | 内核 Swiss Ephemeris 2.10.03 |
-| numpy | 2.4.6 | 数值运算 |
+| numpy | 2.4.6 | 本仓库 `run_log.txt` 的实测版本；代码只用基础 API，兼容 1.26.x（用户云主机实测 1.26.4） |
+| 依赖锁定 | `requirements.txt` | 固定 `pyswisseph==2.10.3.2`、`numpy==2.4.6` |
 | 星历 | JPL **DE441**（`de441.eph`，2,788,676,624 字节） | 不随仓库分发，见第 3 节 |
 
 安装：
 
 ```bash
-python -m pip install pyswisseph==2.10.3.2 numpy
+python -m pip install -r requirements.txt
 ```
 
 > **Windows 注意**：PATH 里的 `python` 可能是 Windows Store 占位符（`python --version` 会失败）。
@@ -70,19 +92,69 @@ python -m pip install pyswisseph==2.10.3.2 numpy
 
 - 文件：`de441.eph`（JPL 原始二进制，文件头 `JPL Planetary Ephemeris DE441/LE441`），
   大小 **2,788,676,624 字节**，覆盖 JED −3100015.5（前 13200 年）至 8000016.5（公元 17191 年）。
-- 获取：JPL SSD/NAIF 官方站点 DE441 目录（`de441.eph`）。
-- 放置：**纯 ASCII 路径**，脚本内变量为
 
-  ```python
-  EPHE_PATH = "D:/ephe"
-  JPL_FILE  = "de441.eph"
-  ```
+**官方获取（JPL 直链）**：
 
-  即文件位于 `D:/ephe/de441.eph`。可用复制，也可用硬链接节省空间（同一磁盘分区）：
+```
+https://ssd.jpl.nasa.gov/ftp/eph/planets/Linux/de441/linux_m13000p17000.441
+```
 
-  ```powershell
-  New-Item -ItemType HardLink -Path D:\ephe\de441.eph -Target <de441.eph 原路径>
-  ```
+下载后**重命名为 `de441.eph`**（JPL 原文件名 `linux_m13000p17000.441`）。该链接与说明见
+Astrodienst Swiss Ephemeris 的 JPL 文件页（<https://www.astro.com/swisseph-download/jplfiles/>）。
+备用镜像（第三方）：<https://ephe.scryr.io/jpl/>。
+
+**校验值（务必先核对再运行）**：
+
+| 算法 | 值 | 来源 |
+|---|---|---|
+| 字节数 | `2,788,676,624` | 本仓库实测 |
+| **MD5** | `4e3b924463d17b68ec9c4a18240300cd` | 与 Astrodienst 官方清单一致（本仓库实测相同） |
+| **SHA-256** | `476096486def4e41bfceb29aa27f50784da0bce318902bcf7b88caad058cd4da` | 本仓库实测（便于逐字节确认） |
+
+校验命令：
+
+```powershell
+# Windows
+Get-FileHash D:\ephe\de441.eph -Algorithm MD5
+Get-FileHash D:\ephe\de441.eph -Algorithm SHA256
+```
+
+```bash
+# Linux / macOS
+md5sum de441.eph
+sha256sum de441.eph
+```
+
+> 若你从 JPL 下载，请以 MD5 `4e3b92…` 为准；SHA-256 用于确认与本次 `run_log.txt`
+> 使用的副本逐字节相同。JPL 同时提供 SPICE **BSP** 版本
+> （`de441_part-1.bsp` / `de441_part-2.bsp`），格式不同，本仓库脚本**只读取 `.eph`**。
+
+### 放置位置与环境变量
+
+推荐纯 ASCII 路径，通过环境变量 `EPHE_PATH` 指定（未设置时回退 `D:/ephe`）：
+
+```powershell
+# Windows PowerShell
+$env:EPHE_PATH = "D:/ephe"
+```
+
+```bash
+# Linux / macOS
+export EPHE_PATH=/data/ephe
+```
+
+脚本内对应：
+
+```python
+EPHE_PATH = os.environ.get("EPHE_PATH", "D:/ephe")   # 星历目录
+JPL_FILE  = os.environ.get("A3_JPL_FILE", "de441.eph")
+```
+
+可用复制，也可用硬链接节省空间（同一磁盘分区）：
+
+```powershell
+New-Item -ItemType HardLink -Path D:\ephe\de441.eph -Target <de441.eph 原路径>
+```
 
 ### ⚠ 关键：必须确认真的加载了 DE441
 
@@ -120,6 +192,7 @@ SELF-CHECK: PASS  (DE441 loaded, no Moshier fallback)
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── requirements.txt             # 依赖锁定（pyswisseph / numpy）
 ├── run_log.txt                  # 最终交叉核验日志（本机实测）
 ├── src/
 │   ├── probe_ephemeris.py       # 星历加载探针（先跑）
@@ -139,16 +212,23 @@ SELF-CHECK: PASS  (DE441 loaded, no Moshier fallback)
 在仓库根目录执行：
 
 ```powershell
-# 0) 星历自检（必须先 PASS）
+# 0) 指定星历目录（Linux/macOS 用 export EPHE_PATH=/path/to/ephe）
+$env:EPHE_PATH = "D:/ephe"        # 目录内需有 de441.eph；不设置时回退 D:/ephe
+
+# 1) 安装依赖
+python -m pip install -r requirements.txt
+
+# 2) 星历自检（必须先 PASS）
 python src/probe_ephemeris.py
 
-# 1) 回推一：四仲中星（约 2–5 秒）
+# 3) 回推一：四仲中星（约 2–5 秒）
 python src/a2_fourstars_visibility.py
 
-# 2) 回推二：仲康日食（矩阵约 1–2 分钟；网格穷举默认 120 年，约 3–8 分钟）
+# 4) 回推二：仲康日食（矩阵约 1–2 分钟；网格穷举默认 120 年，约 3–8 分钟）
 python src/a3_zhongkang_eclipse.py
 ```
 
+- 三个脚本都会读取环境变量 `EPHE_PATH`（星历目录）与可选的 `A3_JPL_FILE`（默认 `de441.eph`），未设置时回退 `D:/ephe`。
 - 输出 CSV 写入 `data/`（脚本检测到 `data/` 目录时自动写入）。
 - 无参运行即可；环境不同请修改 `src/*.py` 顶部的 `EPHE_PATH` / `JPL_FILE`。
 - `run_log.txt` 为 2026-12-05 在 Windows 10 + Python 3.11.9 下的完整运行日志，
@@ -259,3 +339,4 @@ python src/a3_zhongkang_eclipse.py
 ---
 
 *本仓库只登记物理量计算与复现口径，不作史学判断；论文结论的完整限定见论文正文。*
+

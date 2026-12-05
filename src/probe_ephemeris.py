@@ -1,21 +1,25 @@
 # -*- coding: utf-8 -*-
 """
-探针：确认 D:/ephe/de441.eph 被 Swiss Ephemeris 真正加载（而非静默退回 Moshier）。
+探针：确认 DE441（de441.eph）被 Swiss Ephemeris 真正加载（而非静默退回 Moshier）。
+
+星历目录可用环境变量 EPHE_PATH 指定，未设置时回退到 D:/ephe：
+    Windows:  $env:EPHE_PATH = "D:/ephe"
+    Linux:    export EPHE_PATH=/path/to/ephe
 
 运行：
-    D:\\回推工具\\py311\\python.exe probe_ephemeris.py
+    python probe_ephemeris.py
 
 通过标准：
     1) retflag 含 FLG_JPLEPH（=1）；
-    2) get_current_file_data(0) 显示 D:/ephe/de441.eph；
+    2) get_current_file_data(0) 显示 EPHE_PATH/de441.eph；
     3) JD_TT 989018.528193 的月球几何位置与 DE441 参考值一致。
 """
 
 import os
 import swisseph as swe
 
-EPHE_PATH = "D:/ephe"
-JPL_FILE = "de441.eph"
+EPHE_PATH = os.environ.get("EPHE_PATH", "D:/ephe")
+JPL_FILE = os.environ.get("A3_JPL_FILE", "de441.eph")
 JD_TT = 989018.528193
 
 # DE441 参考值：JD_TT 989018.528193 地心月球几何位置（J2000 平赤道）

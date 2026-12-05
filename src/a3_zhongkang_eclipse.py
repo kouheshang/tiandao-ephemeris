@@ -12,7 +12,8 @@
   * 方位角：自北起算、向东为正；太阳高度：WGS84 几何高度，不含折射；
   * Delta-T：SMH2016。
 
-运行：D:\\回推工具\\py311\\python.exe a3_zhongkang_eclipse.py
+运行（仓库根目录）：python src/a3_zhongkang_eclipse.py
+星历目录用环境变量 EPHE_PATH 指定（默认 D:/ephe）。
 """
 
 import csv
@@ -24,8 +25,8 @@ import numpy as np
 import swisseph as swe
 
 # ============================== 可调参数 ==============================
-EPHE_PATH = "D:/ephe"            # de441.eph 所在目录（务必纯 ASCII 路径！）
-JPL_FILE  = "de441.eph"
+EPHE_PATH = os.environ.get("EPHE_PATH", "D:/ephe")   # 星历目录；可用环境变量覆盖
+JPL_FILE  = os.environ.get("A3_JPL_FILE", "de441.eph")
 
 AU_KM = 149597870.700
 R_SUN_KM = 696000.0              # 论文口径
