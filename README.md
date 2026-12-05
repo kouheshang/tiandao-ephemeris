@@ -70,8 +70,8 @@
 |---|---|---|
 | Python | 3.11.9 | 3.10+ 可用；3.13 可能无 pyswisseph 预编译轮子 |
 | pyswisseph | 2.10.3.2 | 内核 Swiss Ephemeris 2.10.03 |
-| numpy | 2.4.6 | 本仓库 `run_log.txt` 的实测版本；代码只用基础 API，兼容 1.26.x（用户云主机实测 1.26.4） |
-| 依赖锁定 | `requirements.txt` | 固定 `pyswisseph==2.10.3.2`、`numpy==2.4.6` |
+| numpy | 1.26.4 | 与 2.4.6 **分别实测，输出 CSV 逐字节一致**；1.26.4 支持 Python ≤ 3.12，3.13 请用 numpy 2.x |
+| 依赖锁定 | `requirements.txt` | 固定 `pyswisseph==2.10.3.2`、`numpy==1.26.4` |
 | 星历 | JPL **DE441**（`de441.eph`，2,788,676,624 字节） | 不随仓库分发，见第 3 节 |
 
 安装：
@@ -83,6 +83,10 @@ python -m pip install -r requirements.txt
 > **Windows 注意**：PATH 里的 `python` 可能是 Windows Store 占位符（`python --version` 会失败）。
 > 请使用完整路径或自建 venv，例如本机实测可用解释器为
 > `D:\回推工具\py311\python.exe`。
+
+> **依赖版本一致性（已实测）**：numpy **1.26.4** 与 **2.4.6** 分别跑过三脚本，
+> `data/` 下两份 CSV 输出**逐字节相同**；`run_log.txt` 由 numpy 1.26.4 生成。
+> 因此云主机（1.26.4）与本机（2.4.6）不会产生数值分叉。
 
 ---
 

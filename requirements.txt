@@ -1,16 +1,18 @@
 # 《天道裁决》星历回推 · 依赖锁定
 #
-# 实测环境（见 run_log.txt）：
+# 实测验证环境（run_log.txt，2026-12-05 重跑）：
 #   Python 3.11.9 (Windows 10 19045)
 #   pyswisseph 2.10.3.2  ->  内核 Swiss Ephemeris 2.10.03
-#   numpy 2.4.6
+#   numpy 1.26.4
 #
-# 说明：本仓库代码只使用 numpy 基础 API（arange / cross / norm / linalg），
-# 兼容 numpy 1.26.x（用户云主机实测为 1.26.4）；如需逐位复现 run_log.txt
-# 的浮点末位，请安装下面的锁定版本。
+# 兼容性说明：
+#   * numpy 1.26.4 与 numpy 2.4.6 均已实测：三脚本输出 CSV **逐字节一致**。
+#   * numpy 1.26.4 支持 Python 3.9–3.12；若在 Python 3.13 上运行，请改用 numpy 2.x。
+#   * 本仓库代码只使用 numpy 基础 API（arange / cross / norm / linalg），
+#     不受 numpy 2.x（NEP 50 等）行为变化影响。
 #
 # 安装：
 #   python -m pip install -r requirements.txt
 
 pyswisseph==2.10.3.2
-numpy==2.4.6
+numpy==1.26.4
