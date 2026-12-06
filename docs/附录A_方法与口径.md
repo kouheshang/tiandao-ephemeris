@@ -331,8 +331,8 @@ Hipparcos Main Catalogue（ESA 1997，VizieR I/239/hip_main），J2000 ICRS：
 
 **本节位置数据源自单一星历（DE441 via pyswisseph），星历层独立对照待补。**
 
-- **NASA Canon 覆盖下限为天文年 −1999**，BC 2006 = −2005 超出范围，**无条目**；
-  故第三列以同源 DE441 的 Kumar (2026) 目录替代，并明确标注。
+- **NASA Canon 覆盖下限为天文年 −1999**，BC 2006 = −2005 超出范围，**无条目**。
+- 第三列 Kumar 条目出处（已核对）：**Anish Kumar (2026), _A Validated 30,000-Year Solar Eclipse Catalog: Foundations for Statistical Eclipse Identification In Archaeoastronomy_, Zenodo Dataset v1（2026-03-17）, DOI `10.5281/zenodo.19066334`；companion preprint DOI `10.5281/zenodo.19318999`；访问日期 2026-12-06**。目录条目 `Cat# 25783`：Date `−2005 OCT 15`、TD `00:40:01`、ΔT `46778 s`、γ `+0.8446`、Mag `1.0297`；详见 [`核验_Kumar出处.md`](核验_Kumar出处.md)。
 - **独立星历下载尝试（D-1）**：NAIF/JPL 的 `de440s.bsp`、`de421.bsp` 链接在本机均连接超时；
   且二者覆盖范围分别约为 1849–2150、1899–2053，**不含 BC2005**，即使下载也不能用于本事件。
   覆盖远古的 `de406.bsp` / `de441_part-1.bsp`（数 GB）本机不可得，故本节只能做几何层核验，
@@ -351,7 +351,7 @@ Hipparcos Main Catalogue（ESA 1997，VizieR I/239/hip_main），J2000 ICRS：
 | 本仓库（swisseph + DE441） | -2005-10-15 00:40:01.2 | -2005-10-14 11:31:07.2 | 0.84457 | 0.97176 | +15.206 | -25.074 |
 | Skyfield（DE441） | -2005-10-15 00:40:01.5 | -2005-10-14 11:31:07.2 | 0.844567 | 0.971660 | +15.236 | -25.052 |
 | NASA Five Millennium Canon | **无条目**（覆盖下限 −1999；BC2006 = −2005） | — | — | — | — | — |
-| Kumar 2026（同源 DE441 目录） | −2005-10-15 00:40:01 | — | 0.8446 | 1.0297（食甚食分，口径不同） | — | — |
+| Kumar 2026（DE441 目录，Cat# 25783） | −2005-10-15 00:40:01 | — | 0.8446 | 1.0297（食甚食分，口径不同） | — | — |
 
 **表 A5-2　差值（以本仓库为基准）**
 
