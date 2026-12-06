@@ -22,6 +22,7 @@ import os
 import re
 
 import numpy as np
+import erfa
 import swisseph as swe
 
 # ============================== 可调参数 ==============================
@@ -78,18 +79,36 @@ EXPECTED_M = {
                    gg_alt=24.780539550292122, lg_alt=-14.711697763650562),
 }
 
-# 网格穷举参数：限定在夏代早期信史年代窗口（BC 2100 – BC 1900）
-# 仲康为夏朝早期君主，只需覆盖这一区间；盲目外推到更早年代会引入大量无关远古噪声，
-# 反而削弱结论与考古学年代框架的关联性。
-# 天文年纪年（无公元 0 年）：-2100 对应约 BC 2101，-1900 对应约 BC 1901，
-# 即覆盖公元前 21 世纪至前 19 世纪。
+# ============================== 网格穷举参数 ==============================
+# 主表（窗口内）：限定在夏代早期信史年代窗口（BC 2100 – BC 1900）。
+# 仲康为夏朝早期君主，该窗口是先验年代约束（非由日食反推），可排除无关远古噪声。
+# 天文年纪年（无公元 0 年）：-2100 约 BC 2101，-1900 约 BC 1901。
 GRID_YEAR_FROM = -2100
 GRID_YEAR_TO = -1900
-SUN_LON_MIN, SUN_LON_MAX = 178.0, 212.0   # “季秋月朔”
-MOON_LAT_ECLIPSE_MAX = 1.6       # 朔时月黄纬筛选（日食必要条件）
-GAMMA_CENTRAL_MAX = 1.05         # 中心食判据
-DELTA_ALPHA_SITE_MAX = 15.0      # 只对“太阳近房宿”的候选做站点分析
+
+# 对照表（全时段）：无约束对照，用于说明窗口先验之外是否存在同类解。
+GRID_FULL_FROM = -2500
+GRID_FULL_TO = -1500
+
+SUN_LON_MIN, SUN_LON_MAX = 178.0, 212.0   # “季秋月朔”太阳视黄经窗口（度）
+MOON_LAT_ECLIPSE_MAX = 1.6                # 朔时月黄纬筛选（日食必要条件，度）
+GAMMA_CENTRAL_MAX = 1.05                  # 中心食判据（γ）
+MAG_MIN = 0.30                            # Gonur 本地极大食分下限
+ALT_MIN_DEG = 0.0                         # Gonur 太阳真高度下限（须在地平线上）
+LUO_ALT_MAX = 0.0                         # 洛阳太阳高度上限（须在地平线下）
+FANG_TOL_DEG = 15.0                       # 房宿赤经容差 |Δα|（本表用于 near_fang 标记与排序）
+DELTA_ALPHA_SITE_MAX = 180.0              # 站点分析范围（180° = 全部候选都做站点量）
+# 时刻步长：朔搜索 0.5 d；全球食甚 0.01 d 网格 + 黄金分割；站点本地极大 2 min 网格 + 黄金分割
+GRID_NN_STEP_DAYS = 0.5
+GLOBAL_GRID_STEP_DAYS = 0.01
+LOCAL_GRID_STEP_MIN = 2.0
+
 OUT_CSV = os.path.join("data", "zhongkang_grid.csv") if os.path.isdir("data") else "zhongkang_grid.csv"
+OUT_CSV_FULL = os.path.join("data", "zhongkang_grid_full.csv") if os.path.isdir("data") else "zhongkang_grid_full.csv"
+DOCS_PATH = os.path.join("docs", "附录A_方法与口径.md")
+
+EXCLUSION_VALUES = ("no_eclipse", "below_horizon", "mag_below_threshold",
+                    "season_mismatch", "accepted")
 
 
 # ============================== 星历与自检 ==============================
@@ -261,9 +280,15 @@ def global_max(jd_nn, half=0.6, step=0.01):
 
 # ============================== 站点几何 ==============================
 def site_vector(jd_tt, lat_deg, lon_deg):
-    """WGS84 站点矢量（当日平赤道，km）与地方恒星时（deg）。"""
+    """WGS84 站点矢量（当日平赤道，km）与地方恒星时（deg，GAST）。
+
+    恒星时用 ERFA/IAU 2006（erfa.gst06a，弧度）；不用 SE 内置 sidtime0——
+    后者在公元前数千年会偏离 IAU 标准约 0.3–0.4°（会传导到高度/方位与本地极大）。
+    """
     jd_ut = tt_to_ut(jd_tt)
-    lst = (swe.sidtime0(jd_ut, 0.0, 0.0) * 15.0 + lon_deg) % 360.0
+    gast = erfa.gst06a(2400000.5, jd_ut - 2400000.5,
+                       2400000.5, jd_tt - 2400000.5)   # radians
+    lst = (math.degrees(gast) + lon_deg) % 360.0
     lat = math.radians(lat_deg)
     e2 = FLAT_EARTH * (2.0 - FLAT_EARTH)
     n = R_EARTH_KM / math.sqrt(1.0 - e2 * math.sin(lat) ** 2)
@@ -430,15 +455,33 @@ def run_matrix():
 
 
 # ============================== 模式 2：网格穷举 ==============================
-def run_grid():
-    print("\n" + "=" * 100)
-    print("模式 2：网格穷举（季秋月朔 × 日食 × 太阳近房宿）")
-    print("  年份区间：%d … %d（天文年）" % (GRID_YEAR_FROM, GRID_YEAR_TO))
-    print("=" * 100)
+def classify_record(rec):
+    """返回 (exclusion_reason, exclusion_detail)，取值严格限定于 EXCLUSION_VALUES。"""
+    if not (SUN_LON_MIN <= rec["sun_lon_nn"] <= SUN_LON_MAX):
+        return ("season_mismatch",
+                "太阳视黄经 %.2f° 不在 %.0f–%.0f°" % (rec["sun_lon_nn"], SUN_LON_MIN, SUN_LON_MAX))
+    if rec["gamma"] >= GAMMA_CENTRAL_MAX:
+        return ("no_eclipse", "γ=%.3f ≥ %.2f（无中心食）" % (rec["gamma"], GAMMA_CENTRAL_MAX))
+    gm, ga, lm = rec["gon_mag"], rec["gon_alt"], rec["luo_alt"]
+    if ga <= ALT_MIN_DEG:
+        extra = "，且本地食分 0（无食）" if gm <= 0.0 else ""
+        return ("below_horizon", "Gonur 真高度 %+.1f°（地平线下）%s" % (ga, extra))
+    if gm <= 0.0:
+        return ("no_eclipse", "Gonur 本地食分 0（无食）")
+    if gm < MAG_MIN:
+        return ("mag_below_threshold", "Gonur 食分 %.3f < %.2f" % (gm, MAG_MIN))
+    if lm >= LUO_ALT_MAX:
+        return ("below_horizon", "洛阳高度 %+.1f°（未在地平线下）" % lm)
+    return ("accepted", "季秋✓ 日食✓ Gonur可见✓ 洛阳地平线下✓")
 
-    hits = []
+
+def _scan(y0, y1, csv_path, label, progress=25):
+    print("\n" + "=" * 100)
+    print("网格穷举：%s（天文年 %d … %d）" % (label, y0, y1))
+    print("=" * 100)
+    rows = []
     n_year = 0
-    for year in range(GRID_YEAR_FROM, GRID_YEAR_TO + 1):
+    for year in range(y0, y1 + 1):
         n_year += 1
         for nn in autumn_new_moons(year):
             lam_nn = sun_tropical_lon(nn)
@@ -453,52 +496,86 @@ def run_grid():
 
             ra_j2000 = sun_ra_j2000(tg)
             dalpha = norm180(ra_j2000 - PI_SCO_RA)
+            gon = local_max(tg, *SITES["哥诺尔德佩"])
+            luo = local_max(tg, *SITES["洛阳"])
+            rec = dict(
+                year=year, nn_ut=fmt_jd(tt_to_ut(nn)), sun_lon_nn=lam_nn,
+                gamma=gam, global_ut=fmt_jd(tt_to_ut(tg)),
+                sun_ra_j2000=ra_j2000, delta_alpha=dalpha,
+                sun_lon_global=sun_tropical_lon(tg),
+                gon_mag=gon["mag"], gon_alt=gon["alt"], gon_az=gon["az"],
+                luo_mag=luo["mag"], luo_alt=luo["alt"],
+                near_fang=(abs(dalpha) <= FANG_TOL_DEG),
+            )
+            reason, detail = classify_record(rec)
+            rec["in_prior_window"] = (GRID_YEAR_FROM <= year <= GRID_YEAR_TO)
+            rec["final_candidate"] = (reason == "accepted" and rec["near_fang"]
+                                      and rec["in_prior_window"])
+            rec["exclusion_reason"] = reason
+            rec["exclusion_detail"] = detail
+            rows.append(rec)
+        if progress and n_year % progress == 0:
+            print("  ... 已扫描 %d 年，命中 %d 条" % (n_year, len(rows)), flush=True)
 
-            rec = dict(year=year, nn_tt=nn, nn_ut=fmt_jd(tt_to_ut(nn)),
-                       sun_lon_nn=lam_nn, gamma=gam,
-                       global_tt=tg, global_ut=fmt_jd(tt_to_ut(tg)),
-                       sun_ra_j2000=ra_j2000, delta_alpha=dalpha,
-                       sun_lon_global=sun_tropical_lon(tg),
-                       site_ok="", gon_mag="", gon_alt="", gon_az="",
-                       luo_alt="", seasons="季秋✓")
-
-            # 只对“太阳近房宿”的候选做站点分析，控制运行时间
-            if abs(dalpha) <= DELTA_ALPHA_SITE_MAX:
-                sites = {}
-                for name, (lat, lon) in SITES.items():
-                    sites[name] = local_max(tg, lat, lon)
-                gon = sites["哥诺尔德佩"]
-                luo = sites["洛阳"]
-                rec.update(gon_mag=round(gon["mag"], 5),
-                           gon_alt=round(gon["alt"], 3),
-                           gon_az=round(gon["az"], 3),
-                           luo_alt=round(luo["alt"], 3),
-                           site_ok=("Gonur m=%.3f alt=%+.1f° | 洛阳 m=%.3f alt=%+.1f°"
-                                    % (gon["mag"], gon["alt"], luo["mag"], luo["alt"])))
-            hits.append(rec)
-        if n_year % 10 == 0:
-            print("  ... 已扫描 %d 年，命中 %d 条" % (n_year, len(hits)), flush=True)
-
-    with open(OUT_CSV, "w", newline="", encoding="utf-8-sig") as fh:
-        fields = ["year", "nn_ut", "sun_lon_nn", "gamma", "global_ut", "sun_ra_j2000",
-                  "delta_alpha", "sun_lon_global", "gon_mag", "gon_alt", "gon_az",
-                  "luo_alt", "site_ok", "seasons"]
+    fields = ["year", "nn_ut", "sun_lon_nn", "gamma", "global_ut", "sun_ra_j2000",
+              "delta_alpha", "sun_lon_global", "gon_mag", "gon_alt", "gon_az",
+              "luo_mag", "luo_alt", "near_fang", "in_prior_window", "final_candidate",
+              "exclusion_reason", "exclusion_detail"]
+    with open(csv_path, "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
-        for r in hits:
-            w.writerow(r)
-    print("\n已写 %s（%d 条候选）" % (OUT_CSV, len(hits)))
+        w.writerows(rows)
+    n_acc = sum(1 for r in rows if r["exclusion_reason"] == "accepted")
+    print("\n%s 扫描完成：共 %d 条候选（accepted %d 条）；已写 %s"
+          % (label, len(rows), n_acc, csv_path))
+    return rows
 
-    print("\n================ 全部合格候选（按 |Δα| 升序） ================")
-    print("%+6s %-22s %8s %8s %9s %10s %s"
-          % ("年", "朔(UT)", "Δα(°)", "γ", "太阳黄经", "Gonur食分", "站点"))
-    for r in sorted(hits, key=lambda x: abs(x["delta_alpha"]))[:40]:
-        print("%+6d %-22s %+8.3f %8.4f %9.2f %10s %s"
-              % (r["year"], r["nn_ut"], r["delta_alpha"], r["gamma"],
-                 r["sun_lon_global"], r["gon_mag"], r["site_ok"]))
-    print("\n共 %d 条；其中 |Δα| ≤ %.1f° 且做了站点分析的 %d 条。"
-          % (len(hits), DELTA_ALPHA_SITE_MAX,
-             sum(1 for x in hits if x["site_ok"])))
+
+def _markdown_table(rows):
+    out = ["| 天文年 | 朔（UT） | Δα(°) | γ | Gonur 食分 | Gonur 高度(°) | 洛阳高度(°) | 房宿✓ | 窗口内 | final | exclusion_reason | 逐条说明 |",
+           "|---:|---|---:|---:|---:|---:|---:|:---:|:---:|:---:|---|---|"]
+    for r in sorted(rows, key=lambda x: x["year"]):
+        out.append("| %+d | %s | %+.3f | %.4f | %.3f | %+.1f | %+.1f | %s | %s | %s | `%s` | %s |"
+                   % (r["year"], r["nn_ut"], r["delta_alpha"], r["gamma"],
+                      r["gon_mag"], r["gon_alt"], r["luo_alt"],
+                      "✓" if r["near_fang"] else "—",
+                      "✓" if r["in_prior_window"] else "—",
+                      "✓" if r["final_candidate"] else "—",
+                      r["exclusion_reason"], r["exclusion_detail"]))
+    return "\n".join(out)
+
+
+def update_docs_tables(win_rows, full_rows):
+    """把两张表写入 docs/附录A_方法与口径.md 的 GRID_TABLES 标记块。"""
+    if not os.path.exists(DOCS_PATH):
+        print("[warn] 未找到 %s，跳过表格写入" % DOCS_PATH)
+        return
+    begin, end = "<!-- GRID_TABLES_BEGIN -->", "<!-- GRID_TABLES_END -->"
+    text = open(DOCS_PATH, encoding="utf-8").read()
+    if begin not in text or end not in text:
+        print("[warn] docs 中未找到 GRID_TABLES 标记，跳过表格写入")
+        return
+    block = []
+    block.append("**表 A3-1　窗口内网格（BC 2100 – BC 1900，共 %d 条）**\n" % len(win_rows))
+    block.append("| 天文年 | 朔（UT） | Δα(°) | γ | Gonur 食分 | Gonur 高度(°) | 洛阳高度(°) | 房宿✓ | 窗口内 | final | exclusion_reason | 逐条说明 |")
+    block.append(_markdown_table(win_rows).split("\n", 1)[1])
+    block.append("\n**表 A3-2　全时段无约束对照（天文年 −2500 … −1500，共 %d 条）**\n" % len(full_rows))
+    block.append("| 天文年 | 朔（UT） | Δα(°) | γ | Gonur 食分 | Gonur 高度(°) | 洛阳高度(°) | 房宿✓ | 窗口内 | final | exclusion_reason | 逐条说明 |")
+    block.append(_markdown_table(full_rows).split("\n", 1)[1])
+    block.append("\n> `exclusion_reason` 取值限定：`no_eclipse` / `below_horizon` / `mag_below_threshold` / "
+                 "`season_mismatch` / `accepted`。其中 `accepted` 仅表示**物理与站点条件**（季秋、γ<1.05、"
+                 "Gonur 食分≥%.2f 且高度>0、洛阳高度<0）通过；是否进入论文候选还须同时满足 "
+                 "`房宿✓`（|Δα|≤%.0f°）与 `窗口内`（BC 2100–1900）。`final` 为三者同时成立的最终候选。\n"
+                 "> 两张表由 `src/a3_zhongkang_eclipse.py` 的同一套参数生成；`season_mismatch` 仅在扩展到"
+                 "全年扫描时出现，本两表已先按季秋窗口预筛。全时段表中若出现 `final=—` 的物理合格解，"
+                 "其排除理由为落在先验年代窗口之外（见 `窗口内` 列），这正是必须公开窗口先验的原因。"
+                 % (MAG_MIN, FANG_TOL_DEG))
+    block = "\n".join(block)
+    head, tail = text.split(begin, 1)
+    _, tail = tail.split(end, 1)
+    open(DOCS_PATH, "w", encoding="utf-8").write(head + begin + "\n" + block + "\n" + end + tail)
+    print("已更新 %s 的表格块" % DOCS_PATH)
+
 
 
 # ============================== 入口 ==============================
@@ -506,8 +583,10 @@ def main():
     setup_ephemeris()
     run_matrix()
 
-    # 网格穷举默认开启；只跑矩阵可注释掉下一行
-    run_grid()
+    # 两张网格表：窗口内主表 + 全时段无约束对照表
+    win_rows = _scan(GRID_YEAR_FROM, GRID_YEAR_TO, OUT_CSV, "窗口内（BC 2100–1900）")
+    full_rows = _scan(GRID_FULL_FROM, GRID_FULL_TO, OUT_CSV_FULL, "全时段对照（−2500…−1500）")
+    update_docs_tables(win_rows, full_rows)
 
     swe.close()
 
