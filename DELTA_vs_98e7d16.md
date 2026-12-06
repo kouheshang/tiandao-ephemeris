@@ -164,6 +164,18 @@ README 第 7 节第 2 条已替换为指定原文：
 
 ---
 
+## D-4　依赖变更单列
+
+| 依赖 | 锁定版本 | 引入原因 | 首次使用位置 |
+|---|---|---|---|
+| **pyerfa** | `2.0.1.5` | Swiss Ephemeris 的 `swe_sidtime0` 在 1850–2050 之外启用 `sidtime_long_term` 模型，BC2006 处比 IERS/ERFA 大 +88.88 s（+0.3703°），不能用于远程历元站心几何；改用 ERFA/IAU 2006 `gst06a` 求 GAST | `src/a2_fourstars_visibility.py::lst_deg`；`src/a3_zhongkang_eclipse.py::site_vector`；`src/c2_deltat_sensitivity.py` |
+| **skyfield** | `1.55` | P1-1 几何变换一致性核验：独立完成光行时、站心、地平坐标与食分几何 | `src/a5_skyfield_crosscheck.py`（当前 SE-bridge 模式；提供 `DE441_BSP` 时走 BSP） |
+| **jplephem** | `2.24` | Skyfield 读取 `.bsp` 星历的依赖；BSP 路径启用时需要 | 同上（当前 SE-bridge 未实际加载 BSP） |
+
+以上三项写入 `requirements.txt`；不随仓库分发 Swiss Ephemeris/DE441 数据文件。
+
+---
+
 ## 运行与验收清单
 
 | 验收项 | 证据 |
