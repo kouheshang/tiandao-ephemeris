@@ -284,3 +284,12 @@ C-1 final_candidate 计数核验
 输出  : docs/核验_唯一性计数.md
 结果  : total=147, final_candidate=1, accepted=8, no_eclipse=46, below_horizon=86, mag_below_threshold=7, season_mismatch=0
 ==============================================================================
+
+==============================================================================
+C-3 GMST 三方对比核验
+时间戳: 2026-12-06 22:02:18
+命令  : swe.sidtime0 vs erfa.gst06a/gmst06 vs astropy Time.sidereal_time(mean,greenwich)
+输出  : docs/核验_GMST三方对比.md
+结果  : UT00:00 swe-ERFA_GAST=+88.88 s (+0.37032 deg); UT12:00 swe-ERFA_GAST=+88.88 s (+0.37033 deg); astropy GMST = ERFA gmst06 within 0.01 s
+根因  : SE 在 1850-2050 之外启用 sidtime_long_term 模型，BC2006 偏 +88.88 s；非 UT/TT 参数错误
+==============================================================================
