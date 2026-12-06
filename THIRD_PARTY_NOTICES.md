@@ -15,6 +15,9 @@
 | **Hipparcos 星表**（ESA 1997, I/239） | 四仲中星、π Sco 等恒星坐标与自行 | ESA；VizieR/CDS 使用条款 | 否（脚本内嵌少量坐标常量） |
 | **numpy** | 数值运算 | BSD-3-Clause（NumPy 项目） | 否（运行时依赖） |
 
+**pyswisseph / Swiss Ephemeris 合规说明**：本项目通过 Python 标准 `import` 调用 pyswisseph，
+未修改其源码，未与其静态链接；不随仓库分发 Swiss Ephemeris 数据文件及 JPL DE441 星历文件。
+
 ## 说明
 
 1. 本仓库的 **MIT License** 仅覆盖本仓库原创代码（`src/`、`run_all` 等脚本与文档），
