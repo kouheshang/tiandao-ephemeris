@@ -332,7 +332,8 @@ Hipparcos Main Catalogue（ESA 1997，VizieR I/239/hip_main），J2000 ICRS：
 - Skyfield 的 DE441 数据源：优先读取用户提供的 `de441_part-1.bsp`（`DE441_BSP` 环境变量）；
   无 BSP 时回退为 "SE-bridge"（DE441 几何位置经 pyswisseph 采样，Skyfield 负责光行时/站心/几何），
   输出中会标注所用模式。
-- 表述统一为"**两条独立实现（swisseph / Skyfield）与第三方目录三方比对**"。
+- 表述统一为"**两条独立实现（swisseph / Skyfield）与 NASA Canon 三方比对**"；
+  因 NASA Canon 覆盖下限为 −1999、不含 BC2006，第三列以同源 DE441 的 Kumar (2026) 目录替代并明确标注。
 
 <!-- SKYFIELD_TABLE_BEGIN -->
 **表 A5-1　BC 2006-10-14 日食三方对照**
