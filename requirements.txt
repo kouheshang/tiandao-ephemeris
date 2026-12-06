@@ -1,9 +1,11 @@
 # 《天道裁决》星历回推 · 依赖锁定
 #
-# 实测验证环境（run_log.txt，2026-12-05 重跑）：
+# 实测验证环境（run_log.txt）：
 #   Python 3.11.9 (Windows 10 19045)
 #   pyswisseph 2.10.3.2  ->  内核 Swiss Ephemeris 2.10.03
+#   pyerfa 2.0.1.5       ->  ERFA/SOFA（恒星时、岁差、章动）
 #   numpy 1.26.4
+#   skyfield 1.55        ->  独立实现对照脚本 a5（可选）
 #
 # 兼容性说明：
 #   * numpy 1.26.4 与 numpy 2.4.6 均已实测：三脚本输出 CSV **逐字节一致**。
@@ -15,4 +17,8 @@
 #   python -m pip install -r requirements.txt
 
 pyswisseph==2.10.3.2
+pyerfa==2.0.1.5
 numpy==1.26.4
+# 可选（仅 src/a5_skyfield_crosscheck.py 需要）
+skyfield==1.55
+jplephem==2.24

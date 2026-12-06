@@ -15,6 +15,7 @@ import math
 import os
 
 import numpy as np
+import erfa
 import swisseph as swe
 
 # ============================== 可调参数 ==============================
@@ -162,9 +163,11 @@ def sun_tropical_lon(jd_tt):
 
 
 def lst_deg(jd_ut):
-    """洛阳地方恒星时（度，平均恒星时）。UT1 = UT。"""
-    gst_hours = swe.sidtime0(jd_ut, 0.0, 0.0)     # 格林尼治恒星时, 小时
-    return (gst_hours * 15.0 + SITE_LON) % 360.0
+    """洛阳地方恒星时（度，GAST）。UT1 = UT；用 ERFA/IAU 2006 而非 SE 内置 sidtime0。"""
+    jd_tt = jd_ut + delta_t_seconds(jd_ut) / 86400.0
+    g = erfa.gst06a(2400000.5, jd_ut - 2400000.5,
+                    2400000.5, jd_tt - 2400000.5)   # radians
+    return (math.degrees(g) + SITE_LON) % 360.0
 
 
 def alt_from_ha(dec_deg, ha_deg, lat_deg=SITE_LAT):
