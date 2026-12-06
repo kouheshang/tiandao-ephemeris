@@ -206,7 +206,7 @@ SELF-CHECK: PASS  (DE441 loaded, no Moshier fallback)
 │   ├── a2_fourstars_visibility.py   # 回推一：四仲中星黄昏可见性
 │   ├── a3_zhongkang_eclipse.py      # 回推二：仲康日食矩阵 + 双网格穷举
 │   ├── a4_diag_coords.py            # 黄经/赤经口径诊断（of-date vs J2000）
-│   └── a5_skyfield_crosscheck.py    # 独立实现对照（Skyfield / NASA/Kumar）
+│   └── a5_skyfield_crosscheck.py    # 几何变换一致性核验（Skyfield；非星历层独立验证）
 ├── data/
 │   ├── a2_fourstars_SE.csv      # A.2 结果（16 行 = 4 节气 × 4 星）
 │   ├── zhongkang_grid.csv       # A.3 窗口内网格（BC 2100–1900，27 条）
@@ -241,7 +241,7 @@ python src/a3_zhongkang_eclipse.py
 # 5) 黄经/赤经口径诊断（约 2 秒）
 python src/a4_diag_coords.py
 
-# 6) 独立实现对照（需 Skyfield + DE441 BSP；见脚本说明）
+# 6) 几何变换一致性核验（需 Skyfield；非星历层独立验证；见脚本说明）
 python src/a5_skyfield_crosscheck.py
 ```
 

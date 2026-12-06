@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-"""a5_skyfield_crosscheck.py -- 独立实现三方对照（BC2006-10-14）
+"""a5_skyfield_crosscheck.py -- 几何变换一致性核验（三方对照，BC2006-10-14）
 
 三方：
   1) 本仓库 swisseph + DE441（数值取自 data/zhongkang_grid.csv 的 −2005 行）
-  2) Skyfield + DE441（独立实现：光行时、站心、地平坐标、食分几何由 Skyfield 完成）
+  2) Skyfield + DE441（几何实现：光行时、站心、地平坐标、食分几何由 Skyfield 完成；
+     位置数据仍来自 DE441，故不构成星历层独立验证）
   3) NASA Five Millennium Canon（Espenak & Meeus）——其覆盖下限为天文年 −1999，
      BC 2006 = −2005 超出目录范围，故本表以同源 DE441 的 Kumar (2026) 目录条目代第三列，
      并明确标注 NASA Canon 无条目。
@@ -241,7 +242,7 @@ def main():
     print("Skyfield 模式：", mode)
     if mode.startswith("SE-bridge"):
         print("[warn] 未提供 DE441 BSP，本列使用 SE-bridge：DE441 几何位置经 pyswisseph 采样，"
-              "Skyfield 负责光行时/站心/几何；提供 BSP 可得完全独立路径。")
+              "Skyfield 负责光行时/站心/几何；提供 BSP 可得星历层独立路径。")
 
     jd_g, gam = greatest_eclipse(earth, moon, sun, ts)
     jd_ut = jd_g - delta_t_seconds(jd_g) / DAY_S
@@ -298,7 +299,7 @@ def build_table(repo, sky):
     td_sky = sky["td"]
     dt_sec = (_ut_from_label(td_sky) - _ut_from_label(td_repo)) * DAY_S
     lines = []
-    lines.append("**表 A5-1　BC 2006-10-14 日食三方对照**\n")
+    lines.append("**表 A5-1　BC 2006-10-14 日食几何一致性对照**\n")
     lines.append("| 来源 | 全球食甚 TD（TT） | UT 标签 | γ | Gonur 本地食分 | Gonur 真高度(°) | 洛阳高度(°) |")
     lines.append("|---|---|---|---:|---:|---:|---:|")
     lines.append("| 本仓库（swisseph + DE441） | %s | %s | %.5f | %.5f | %+.3f | %+.3f |"
@@ -320,8 +321,9 @@ def build_table(repo, sky):
     lines.append("| Kumar − 本仓库 | %+.2f s（TD） | %+.4f | 口径不同，不可直接相减 | — |"
                  % ((_ut_from_label(KUMAR["td"]) - _ut_from_label(td_repo)) * DAY_S,
                     KUMAR["gamma"] - repo["gamma"]))
-    lines.append("\n> 说明：Skyfield 与 swisseph 两条实现使用同一 DE441 数据；差异来源为"
+    lines.append("\n> 说明：Skyfield 与 swisseph 两条几何实现使用同一 DE441 数据；差异来源为"
                  "光行时迭代、周年光行差、站心几何的数值实现（均在毫秒/毫角秒量级）。"
+                 "**本节位置数据源自单一星历（DE441 via pyswisseph），星历层独立对照待补。**"
                  "Kumar 2026 为同源 DE441 的 30,000 年目录，其“食分”为食甚食分口径，"
                  "与本表 Gonur 本地食分不可直接相减。")
     return "\n".join(lines)

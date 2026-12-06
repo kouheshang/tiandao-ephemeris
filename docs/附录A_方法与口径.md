@@ -321,22 +321,28 @@ Hipparcos Main Catalogue（ESA 1997，VizieR I/239/hip_main），J2000 ICRS：
 > 两张表由 `src/a3_zhongkang_eclipse.py` 的同一套参数生成；`season_mismatch` 仅在扩展到全年扫描时出现，本两表已先按季秋窗口预筛。全时段表中若出现 `final=—` 的物理合格解，其排除理由为落在先验年代窗口之外（见 `窗口内` 列），这正是必须公开窗口先验的原因。
 <!-- GRID_TABLES_END -->
 
-### A.5 独立实现对照（本仓库 / Skyfield / 第三方目录）
+### A.5 几何变换一致性核验（本仓库 / Skyfield / 第三方目录）
 
-为验证"数值不依赖于单一实现"，用 **Skyfield** 另写一套光行时、站心与食分几何
+为核验**几何变换链路**，用 **Skyfield** 另写一套光行时、站心与食分几何
 （`src/a5_skyfield_crosscheck.py`），对 BC 2006-10-14 同一事件计算全球食甚时刻、Gonur 食分
 与太阳高度；第三列查 NASA Five Millennium Canon（Espenak & Meeus）。
 
+**本节位置数据源自单一星历（DE441 via pyswisseph），星历层独立对照待补。**
+
 - **NASA Canon 覆盖下限为天文年 −1999**，BC 2006 = −2005 超出范围，**无条目**；
-  故第三列以同源 DE441 的 Kumar (2026) 目录（Cat# 25783）替代，并明确标注。
+  故第三列以同源 DE441 的 Kumar (2026) 目录替代，并明确标注。
+- **独立星历下载尝试（D-1）**：NAIF/JPL 的 `de440s.bsp`、`de421.bsp` 链接在本机均连接超时；
+  且二者覆盖范围分别约为 1849–2150、1899–2053，**不含 BC2005**，即使下载也不能用于本事件。
+  覆盖远古的 `de406.bsp` / `de441_part-1.bsp`（数 GB）本机不可得，故本节只能做几何层核验，
+  不能做星历层独立验证。
 - Skyfield 的 DE441 数据源：优先读取用户提供的 `de441_part-1.bsp`（`DE441_BSP` 环境变量）；
   无 BSP 时回退为 "SE-bridge"（DE441 几何位置经 pyswisseph 采样，Skyfield 负责光行时/站心/几何），
   输出中会标注所用模式。
-- 表述统一为"**两条独立实现（swisseph / Skyfield）与 NASA Canon 三方比对**"；
-  因 NASA Canon 覆盖下限为 −1999、不含 BC2006，第三列以同源 DE441 的 Kumar (2026) 目录替代并明确标注。
+- 表述统一为"**两条几何实现（swisseph / Skyfield）与第三方目录三方比对**"，
+  **不构成星历层独立验证**；NASA Canon 覆盖下限为 −1999、不含 BC2006，第三列以同源 DE441 的 Kumar (2026) 目录替代并明确标注。
 
 <!-- SKYFIELD_TABLE_BEGIN -->
-**表 A5-1　BC 2006-10-14 日食三方对照**
+**表 A5-1　BC 2006-10-14 日食几何一致性对照**
 
 | 来源 | 全球食甚 TD（TT） | UT 标签 | γ | Gonur 本地食分 | Gonur 真高度(°) | 洛阳高度(°) |
 |---|---|---|---:|---:|---:|---:|
@@ -352,7 +358,7 @@ Hipparcos Main Catalogue（ESA 1997，VizieR I/239/hip_main），J2000 ICRS：
 | Skyfield − 本仓库 | +0.30 s | +0.000001 | -0.000098 | +0.030° |
 | Kumar − 本仓库 | -0.20 s（TD） | +0.0000 | 口径不同，不可直接相减 | — |
 
-> 说明：Skyfield 与 swisseph 两条实现使用同一 DE441 数据；差异来源为光行时迭代、周年光行差、站心几何的数值实现（均在毫秒/毫角秒量级）。Kumar 2026 为同源 DE441 的 30,000 年目录，其“食分”为食甚食分口径，与本表 Gonur 本地食分不可直接相减。
+> 说明：Skyfield 与 swisseph 两条几何实现使用同一 DE441 数据；差异来源为光行时迭代、周年光行差、站心几何的数值实现（均在毫秒/毫角秒量级）。**本节位置数据源自单一星历（DE441 via pyswisseph），星历层独立对照待补。** Kumar 2026 为同源 DE441 的 30,000 年目录，其“食分”为食甚食分口径，与本表 Gonur 本地食分不可直接相减。
 
 > Skyfield 数据源模式：`SE-bridge (DE441 via pyswisseph)`。NASA Canon 不覆盖 BC2006，第三列以 Kumar 2026 目录替代并标注。
 <!-- SKYFIELD_TABLE_END -->
