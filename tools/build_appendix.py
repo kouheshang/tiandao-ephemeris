@@ -161,7 +161,8 @@ table(["参数", "取值", "含义"], [
 ], widths=[3.2, 3.6, 9.2], font_size=8.5)
 p("**窗口先验说明**：BC 2100 – BC 1900 是**先验年代约束**（依据夏代早期年代框架设定），"
   "**不是由日食反推得到**。为免循环论证，另设全时段无约束对照（天文年 −2500…−1500），"
-  "使用完全相同的判据与参数同步公布。")
+  "使用完全相同的判据与参数同步公布；全时段结果及其与先验窗口的关系见 A.3.4 与表 A.3-4。")
+pagebreak()
 h(3, "A.3.2　五个候选年的复算")
 caption("表 A.3-2　五个候选年复算（本仓库管线，DE441）")
 table(["候选", "全球食甚 UT", "γ", "类型", "Δα(°)", "Gonur 本地食分", "Gonur 高度(°)", "洛阳高度(°)"],
@@ -178,9 +179,14 @@ h(3, "A.3.3　窗口内网格（BC 2100–1900，27 条）")
 caption("表 A.3-3　窗口内候选与逐条排除理由（27 条）")
 table(GRID_HEAD, grid_rows(WIN), widths=GRID_WIDTH, font_size=6.5)
 h(3, "A.3.4　全时段无约束对照（天文年 −2500…−1500，147 条）")
+p("本节是 A.3.1 所述先验窗口的**无约束对照**：判据与参数完全相同，仅撤除年代先验。"
+  "表 A.3-4 中天文年 -2463 亦为 accepted；撤除年代先验后，它同样通过全部判据（见下注）。")
 p("全时段取 −2500…−1500，覆盖夏商周断代主要争议区间；更早时段星历与 ΔT 精度下降，故不再外推。")
 caption("表 A.3-4　全时段候选与逐条排除理由（147 条）")
-table(GRID_HEAD, grid_rows(FULL), widths=GRID_WIDTH, font_size=6.0)
+table(GRID_HEAD, grid_rows(FULL, FULL_LINE), widths=GRID_WIDTH, font_size=6.0)
+note("撤除年代先验后，-2463 亦通过全部判据。本文的“唯一”限定于夏代早期年代框架，"
+     "该框架为独立考古学先验，不由此日食反推。")
+p("**限定后的结论**：在夏代早期年代框架（BC2100–1900）约束下，147 条候选中仅 -2005 一条通过全部判据。")
 note("排除理由取值限定：no_eclipse（无食）/ below_horizon（地平线下，含洛阳未在地平线下）/ "
      "mag_below_threshold（食分低于 0.30）/ season_mismatch（非季秋；本表已先按季秋预筛，故为 0 条）/ "
      "accepted（物理与站点条件通过）。accepted 仅表示物理条件；最终候选还须 near_fang 且落在先验窗口内。"
@@ -209,8 +215,8 @@ p("**本节位置数据源自单一星历（DE441 via pyswisseph），星历层�
   "Skyfield 只负责光行时、站心、地平坐标与食分几何；它不提供另一套星历。")
 p("NASA Five Millennium Canon（Espenak & Meeus 2006）覆盖天文年 −1999 至 +3000；本文五个候选"
   "（−2042…−2005）全部早于该下限，**无任何目录条目可抄**。")
-p("第三列用 Kumar (2026) 的 DE441 长基线目录：Anish Kumar, *A Validated 30,000-Year Solar Eclipse "
-  "Catalog: Foundations for Statistical Eclipse Identification In Archaeoastronomy*, Zenodo Dataset v1, "
+p("第三列用 Kumar (2026) 的 DE441 长基线目录：Anish Kumar, A Validated 30,000-Year Solar Eclipse "
+  "Catalog: Foundations for Statistical Eclipse Identification In Archaeoastronomy, Zenodo Dataset v1, "
   "2026-03-17, DOI 10.5281/zenodo.19066334（companion preprint DOI 10.5281/zenodo.19318999；访问 2026-12-06）。"
   "目录条目 Cat# 25783：−2005 OCT 15、TD 00:40:01、ΔT=46778 s、γ=+0.8446、Mag=1.0297。"
   "该目录为预印本/数据集，未经同行评议；与本文同出 DE441，其一致只校核数值管线，不校核星历本身。")
@@ -244,8 +250,9 @@ table(["指标", "条数"], [
     ["exclusion_reason=mag_below_threshold", str(FULL_COUNT.get("mag_below_threshold", 0))],
     ["exclusion_reason=season_mismatch", str(FULL_COUNT.get("season_mismatch", 0))],
 ], widths=[9.5, 3.0], font_size=9.0)
-p("147 条中最终候选仅 1 条：天文年 −2005（BC 2006）。其 Δα=−2.001°、Gonur 本地食分 0.97176、"
-  "Gonur 高度 +15.206°、洛阳高度 −25.074°。其余 146 条或物理条件不足，或落在先验年代窗口之外。")
+p("在夏代早期年代框架（BC2100–1900）约束下，147 条候选中仅 -2005 一条通过全部判据。"
+  "其 Δα=−2.001°、Gonur 本地食分 0.97176、Gonur 高度 +15.206°、洛阳高度 −25.074°。"
+  "撤除该框架后，-2463 亦通过全部判据（见 A.3.4）。")
 h(3, "A.6.2　ΔT 敏感性（C-2）")
 caption("表 A.6-2　仅改 ΔT 的三组结果（Gonur 本地极大）")
 table(["组", "ΔT(s)", "Gonur 食甚 UT", "Gonur 食分", "Gonur 高度(°)", "洛阳高度(°)", "时刻差(s)", "食分差"],
