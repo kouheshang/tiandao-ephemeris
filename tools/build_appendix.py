@@ -127,8 +127,10 @@ bullets([
     "**恒星时**：GAST 用 ERFA gst06a（IAU 2006）计算；**不用** Swiss Ephemeris 的 swe_sidtime0——"
     "后者在 1850–2050 之外启用长时段模型，BC2006 处偏 +88.88 s（第 A.6.3 节）。",
     "**站点**：WGS84 椭球，高度取 0，几何高度（不含折射）；方位角自北起算、向东为正。",
-    "**星历自检**：pyswisseph + DE441（FLG_JPLEPH）；若 retflag 不含 FLG_JPLEPH，Swiss Ephemeris "
-    "会静默退回 Moshier 解析星历，故探针不通过不得出数。",
+    "**星历自检（硬中止）**：pyswisseph + DE441（FLG_JPLEPH）；若 `retflag & FLG_JPLEPH == 0`，"
+    "`src/probe_ephemeris.py` 第 57–58 行执行 `raise SystemExit` 中止；"
+    "`src/a3_zhongkang_eclipse.py` 第 126–129 行同样检查并 `raise RuntimeError`，不进入任何计算。"
+    "该守卫防止 Swiss Ephemeris 静默退回 Moshier 解析星历。",
 ])
 caption("表 A.1-1　计算口径一览")
 table(["项目", "本附录取值"], [
@@ -311,7 +313,8 @@ table(["时刻", "太阳口径", "Gonur 食分", "与论文 0.970288 之差"], [
 ], widths=[6.2, 3.0, 2.4, 3.4], font_size=8.0)
 p("结论：0.9703 对应论文主管线（VSOP87D 太阳 + 一阶光行差）在其自身本地极大时刻的结果；"
   "与 SE 视位置链路的 0.97176 相差 0.0015，来源是太阳方向差 20.33″ 及由此引起的本地极大时刻差约 39 s，"
-  "不是 ΔT。")
+  "不是 ΔT。该差值源于太阳理论（VSOP87D vs DE441）视位置差，与 ΔT 无关；"
+  "ΔT 两值（EM2006/SMH2016，差 556 s）对食分影响 < 0.005（B 组 0.97671 vs A 组 0.97176，Δ=+0.00495）。")
 h(3, "A.6.3　GMST 三方对比（C-3）")
 caption("表 A.6-4　BC2006-10-14 的 GMST/GAST（两种 UT 时刻）")
 table(["UT", "swe.sidtime0（GAST）", "ERFA gst06a（GAST）", "ERFA gmst06 / astropy（GMST）"],
@@ -582,3 +585,4 @@ if __name__ == "__main__":
     render_docx()
     print("written:", MD_PATH)
     print("written:", DOCX_PATH)
+
