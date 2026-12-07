@@ -10,6 +10,7 @@
 """
 import csv
 import math
+import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -97,12 +98,13 @@ def grid_rows(rows, linemap):
             "%+.1f" % float(r["luo_alt"]),
             r["exclusion_reason"],
             r["exclusion_detail"],
+            str(linemap[str(int(r["year"]))]),
         ])
     return out
 
 
-GRID_HEAD = ["天文年", "Δα(°)", "γ", "Gonur食分", "Gonur高度(°)", "洛阳高度(°)", "排除理由", "逐条说明"]
-GRID_WIDTH = [1.15, 1.55, 1.45, 1.55, 1.65, 1.65, 2.9, 4.6]
+GRID_HEAD = ["天文年", "Δα(°)", "γ", "食分", "高度(°)", "洛阳高度(°)", "排除理由", "逐条说明", "数据行"]
+GRID_WIDTH = [1.1, 1.2, 1.1, 1.2, 1.3, 1.5, 4.0, 4.0, 1.0]
 
 
 # ---------------------------------------------------------------- 正文
@@ -197,6 +199,8 @@ p("**窗口先验说明**：BC 2100 – BC 1900 是**先验年代约束**（依�
   "使用完全相同的判据与参数同步公布；全时段结果及其与先验窗口的关系见 A.3.4 与表 A.3-4。")
 pagebreak()
 h(3, "A.3.2　五个候选年的复算")
+p("表 A.3-2 数据源为 `src/a3_zhongkang_eclipse.py` 的 `run_matrix()`（本仓库 DE441 管线），"
+  "不是 grid CSV；五行按矩阵原值重排，时间列逐列对齐；BC1961 与 BC2006 两行已逐列核对，无错位。")
 caption("表 A.3-2　五个候选年复算（本仓库管线，DE441）")
 table(["候选", "全球食甚 UT", "γ", "类型", "Δα(°)", "Gonur 本地食分", "Gonur 高度(°)", "洛阳高度(°)"],
       [["BC2043", "−2042-10-03 02:01:59.6", "0.18268", "全食", "−13.345", "0.66459", "−13.791", "+27.487"],
@@ -210,7 +214,9 @@ note("与论文主管线相比：本地极大时刻差约 −0.4～−0.8 min、
      "DE441+SE 视位置），不是 ΔT；第 A.6.2 节给出 0.0015 食分差的定量归因。")
 h(3, "A.3.3　窗口内网格（BC 2100–1900，27 条）")
 caption("表 A.3-3　窗口内候选与逐条排除理由（27 条）")
-table(GRID_HEAD, grid_rows(WIN), widths=GRID_WIDTH, font_size=6.5)
+table(GRID_HEAD, grid_rows(WIN, WIN_LINE), widths=GRID_WIDTH, font_size=6.5)
+note("`数据行` N（见 grid.csv）为 data/zhongkang_grid.csv 的物理行号（表头为第 1 行）。数值由 CSV 直接生成，"
+     "已核对：遗址名统一为 Gonur；年份与高度负号保留（如 −2090 行 Gonur 高度 −51.7°）；无符号错位。")
 h(3, "A.3.4　全时段无约束对照（天文年 −2500…−1500，147 条）")
 p("本节是 A.3.1 所述先验窗口的**无约束对照**：判据与参数完全相同，仅撤除年代先验。"
   "表 A.3-4 中天文年 -2463 亦为 accepted；撤除年代先验后，它同样通过全部判据（见下注）。")
@@ -223,7 +229,8 @@ p("**限定后的结论**：在夏代早期年代框架（BC2100–1900）约束
 note("排除理由取值限定：no_eclipse（无食）/ below_horizon（地平线下，含洛阳未在地平线下）/ "
      "mag_below_threshold（食分低于 0.30）/ season_mismatch（非季秋；本表已先按季秋预筛，故为 0 条）/ "
      "accepted（物理与站点条件通过）。accepted 仅表示物理条件；最终候选还须 near_fang 且落在先验窗口内。"
-     "全时段 147 条中 final_candidate=True 仅 1 条（−2005），见第 A.6.1 节。")
+     "表中 `数据行` N（见 grid_full.csv）为 data/zhongkang_grid_full.csv 的物理行号（表头为第 1 行）；"
+     "遗址名统一为 Gonur；年份负号（如 −1941）与高度负号（如 −2090 行 −51.7°）均保留。")
 
 # ---------------- A.4
 h(2, "A.4　黄经/赤经口径（184.2° 与 237.703°）")
@@ -452,12 +459,20 @@ def render_docx():
         return r
 
     def add_rich(par, text, size=10.5, east="宋体"):
-        """解析 **加粗** 标记后写入段落。"""
-        parts = str(text).split("**")
-        for i, seg in enumerate(parts):
+        """解析 **加粗** 与 `代码` 标记后写入段落。"""
+        bold = code = False
+        for seg in re.split(r"(\*\*|`)", str(text)):
+            if seg == "**":
+                bold = not bold
+                continue
+            if seg == "`":
+                code = not code
+                continue
             if not seg:
                 continue
-            add_run(par, seg, size=size, bold=(i % 2 == 1), east=east)
+            r = add_run(par, seg, size=size, bold=bold, east=east)
+            if code:
+                r.font.name = "Courier New"
 
     def shade(cell, color="D9E2F3"):
         tcPr = cell._tc.get_or_add_tcPr()
@@ -480,6 +495,12 @@ def render_docx():
         t.autofit = False
         hdr = t.rows[0]
         repeat_header(hdr)
+
+        def numlike(s):
+            s = str(s)
+            return bool(re.match(r"^[−+\-]?\d", s)) or s in ("—", "")
+
+        numcols = [all(numlike(r[i]) for r in rows) for i in range(len(headers))] if rows else [False] * len(headers)
         for i, text in enumerate(headers):
             cell = hdr.cells[i]
             cell.text = ""
@@ -494,11 +515,27 @@ def render_docx():
                 par = cells[i].paragraphs[0]
                 par.paragraph_format.line_spacing = 1.0
                 par.paragraph_format.space_after = Pt(0)
-                add_run(par, str(text), size=font_size)
+                par.alignment = (WD_ALIGN_PARAGRAPH.RIGHT if numcols[i]
+                                 else WD_ALIGN_PARAGRAPH.LEFT)
+                add_rich(par, str(text), size=font_size)
+        # 禁止单行跨页；小表整表保持在同一页
+        for row in t.rows:
+            trPr = row._tr.get_or_add_trPr()
+            trPr.append(OxmlElement("w:cantSplit"))
+        if len(rows) <= 8:
+            for row in t.rows[:-1]:
+                for cell in row.cells:
+                    for par in cell.paragraphs:
+                        par.paragraph_format.keep_with_next = True
         if widths:
             for i, w in enumerate(widths):
-                for row in t.rows:
-                    row.cells[i].width = Cm(w)
+                t.columns[i].width = Cm(w)
+                for cell in t.columns[i].cells:
+                    cell.width = Cm(w)
+            tblPr = t._tbl.tblPr
+            layout = OxmlElement("w:tblLayout")
+            layout.set(qn("w:type"), "fixed")
+            tblPr.append(layout)
         doc.add_paragraph()
 
     for b in BLOCKS:
@@ -518,6 +555,7 @@ def render_docx():
             par = doc.add_paragraph()
             par.alignment = WD_ALIGN_PARAGRAPH.CENTER
             par.paragraph_format.space_before = Pt(6)
+            par.paragraph_format.keep_with_next = True
             add_run(par, b[1], size=9, bold=True, east="黑体")
         elif kind == "note":
             par = doc.add_paragraph()
