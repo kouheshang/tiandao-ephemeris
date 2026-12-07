@@ -56,9 +56,17 @@ def read_grid(name):
 
 WIN = read_grid("zhongkang_grid.csv")
 FULL = read_grid("zhongkang_grid_full.csv")
-A2 = read_grid_simple = None
 with open(REPO / "data" / "a2_fourstars_SE.csv", encoding="utf-8-sig") as fh:
     A2 = list(csv.DictReader(fh))
+
+
+def csv_line_map(name):
+    lines = (REPO / "data" / name).read_text(encoding="utf-8-sig").splitlines()
+    return {ln.split(",")[0]: i for i, ln in enumerate(lines[1:], start=2)}
+
+
+WIN_LINE = csv_line_map("zhongkang_grid.csv")
+FULL_LINE = csv_line_map("zhongkang_grid_full.csv")
 
 from collections import Counter
 
@@ -66,7 +74,18 @@ FULL_COUNT = Counter(r["exclusion_reason"] for r in FULL)
 N_FINAL = sum(1 for r in FULL if r["final_candidate"] == "True")
 
 
-def grid_rows(rows):
+def a2_narrow_rows():
+    out = []
+    for r in A2:
+        ha = float(r["ha_deg"])
+        dur = float(r["duration_min"])
+        out.append([r["season"], r["star"], "%+.2f" % ha,
+                    "成立" if abs(ha) < 10.0 else "不成立",
+                    "%.0f" % dur, "成立" if dur > 0 else "不成立"])
+    return out
+
+
+def grid_rows(rows, linemap):
     out = []
     for r in sorted(rows, key=lambda x: int(x["year"])):
         out.append([
@@ -126,13 +145,27 @@ p("星表取 Hipparcos 主星表（ESA 1997）J2000 坐标，自行按线性外�
   "再按 IAU 2006 岁差归算到该季节时刻。观测地为二里头/洛阳 34.69°N、112.69°E，海拔 0。"
   "季节时刻取太阳视黄经 0°/90°/180°/270° 的首次穿越；黄昏带取太阳几何高度由 −12° 升至 −6° 的时段。"
   "可见性按 Schaefer (1990) 暮光天空亮度与极限星等模型、1 min 采样计算。")
-caption("表 A.2-1　四季当季星黄昏可见性（BC 2000，洛阳）")
-table(["节气", "当季星", "可见时长(min)", "黄昏中点时角(°)", "中点高度(°)", "中天高度(°)", "论文值(min)"],
-      [["春分", "星鸟 α Hya", "29.0", "+9.07", "55.43", "56.49", "29.0"],
-       ["夏至", "星火 α Sco", "36.0", "+19.30", "42.16", "45.80", "36.0"],
-       ["秋分", "星虚 β Aqr", "20.0", "+12.95", "38.88", "40.38", "20.0"],
-       ["冬至", "星昴 η Tau", "22.0", "−8.67", "59.46", "60.53", "22.0"]],
-      widths=[2.0, 3.4, 2.4, 2.6, 2.4, 2.4, 2.4], font_size=8.5)
+p("**两套判据并排**：窄判据 |HA|<10°（黄昏中点时角）；宽判据为黄昏中点星在地平线上且肉眼可见"
+  "（Schaefer 1990 极限星等）。本报告采用宽判据；两套判据结果均不隐藏。")
+caption("表 A.2-1　四仲中星两套判据对照（BC 2000，洛阳）")
+table(["星名（节气）", "窄判据（|HA|<10°）判定", "宽判据（黄昏中点可见）判定", "采用"], [
+    ["春分·日中　星鸟 α Hya", "成立（|HA|=9.07°）", "成立（可见 29.0 min）", "采用宽判据（窄亦成立）"],
+    ["夏至·日永　星火 α Sco", "**不成立**（|HA|=19.30°）", "成立（可见 36.0 min）", "采用宽判据（窄不成立，见下）"],
+    ["秋分·宵中　星虚 β Aqr", "**不成立**（|HA|=12.95°）", "成立（可见 20.0 min）", "采用宽判据（窄不成立，见下）"],
+    ["冬至·日短　星昴 η Tau", "成立（|HA|=8.67°）", "成立（可见 22.0 min）", "采用宽判据（窄亦成立）"],
+], widths=[4.6, 4.4, 4.4, 3.0], font_size=8.0)
+p("**方法说明**：本报告采用宽判据（黄昏中点可见性）。理由：BC 2000 前后观测条件与今不同，"
+  "窄判据 |HA|<10° 并非可见性的必要条件——星火在 |HA|=19.30° 时高度仍 42.2°、可见 36 min；"
+  "星虚在 |HA|=12.95° 时高度仍 38.9°、可见 20 min。若强制 |HA|<10°，须把观测时刻从中天附近移开，"
+  "反而不符合“黄昏中点”的定义。窄判据的十六组全结果见表 A.2-2。")
+p("**判据敏感性（中性陈述）**：窄判据下仅春分星鸟、冬至星昴成立；夏至星火、秋分星虚不成立。"
+  "若以窄判据为准，“四仲中星四季各见一星”只能成立 2/4；本报告采用宽判据并在此公开该差异，"
+  "不以判据选择修饰结果。")
+caption("表 A.2-2　十六组（节气 × 四星）窄/宽判据全结果")
+table(["节气", "星", "黄昏中点时角(°)", "窄判据（|HA|<10°）", "可见时长(min)", "宽判据"],
+      a2_narrow_rows(), widths=[2.0, 3.6, 3.4, 4.0, 3.2, 2.4], font_size=7.5)
+note("数据源：data/a2_fourstars_SE.csv。窄判据仅按 |H|<10° 判定，不叠加可见性；"
+     "宽判据 = 黄昏中点星在地平线上且肉眼可见（时长 > 0）。")
 p("非当季可见：夏至星虚 19.0 min、秋分星昴 12.0 min；与论文一致。")
 
 # ---------------- A.3
