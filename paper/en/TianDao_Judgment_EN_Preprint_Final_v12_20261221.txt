@@ -1,0 +1,749 @@
+﻿Preprint · PREPRINT
+
+The Verdict of Heaven: A Purely Mathematical Inversion of the Xia Dynasty Capital and Wide-Area Empirical Reconstruction Based on the “Zhongkang Solar Eclipse”
+
+—with a Methodological Discussion of “Central Plains Centrism” and “Unilinear Civilization Theory”
+
+Independent Researcher　|　Not Peer-Reviewed
+
+Preliminary Statement: This Paper Is Absolutely Not a “Civilization from the West” Thesis Using ephemeris back-calculation, mathematical inversion of archaeological remains, and artifact comparison, this paper argues that the wide-area royal authority of the Xia dynasty spanned the continental interior (Gonur Depe as the early Xia royal capital—a working hypothesis; Erlitou as the late Xia royal capital—already a mainstream consensus). However, its civilizational roots and legitimate dynastic succession lie in East Asia. Both belong to the Wide-Area Huaxia royal domain and represent two consolidations of power in different ecological zones. This paper categorically rejects the thesis of a Western origin of Huaxia civilization and does not recognize any node at the periphery of this range as a primary civilizational source. The celestial event is astronomically established; empirical corroboration remains pending. (Note: “astronomically established” means that the Zhongkang solar eclipse objectively occurred as a physical celestial event and was naked-eye observable at Gonur Depe. Whether this event is the contemporaneous on-site record of the Yin Zheng remains pending archaeological empirical evidence.) Media and readers are requested not to quote this paper out of context by asserting that “the Xia capital was in a foreign country” or by invoking the “civilization from the West” thesis. The author reserves the right to pursue civil liability under law against any person or entity that quotes this paper out of context, including self-media accounts and individuals. All ephemeris parameters, sensitivity matrices, and source code in this paper will be uploaded concurrently to a public GitHub repository. The conclusions are open to verification through reproducible computation.
+
+Abstract
+
+This paper abandons the established presuppositions of traditional historiography rooted in “Central Plains centrism” and “unilinear civilizational evolution.” It employs ephemeris back-calculation (the IAU precession model, the VSOP87 ephemeris, and the Schaefer naked-eye limiting-magnitude model), together with topological geometry and artifact comparison, to conduct an empirical inversion of ancient textual records and archaeological remains. Through cross-verification of the four mid-season culminating asterisms in the Canon of Yao (Shangshu·Yaodian) and the “Zhongkang solar eclipse” in the Yin Zheng, it challenges the academic conclusion that the Xia core area was confined to East Asia. Calculations show that under ephemerides around 2000 BCE, the robust naked-eye visibility zone for the Xu (Emptiness) asterism observed in the Canon of Yao is 20°–30° N; combined with the Niao (Bird) asterism criterion, this indicates that the observational and activity range of the Xia-era population at least covered the robust 20°–30° N band of the four mid-season culminating asterisms criterion in the Canon of Yao. This band is defined by astronomical observing conditions; Erlitou lies north of it (34.69° N) and is separately fixed by pole-star orientation and the palace-city axis, which does not conflict with the four mid-season culminating asterisms criterion. Within this wide-area distribution framework, the sunset solar eclipse of 2006 BCE (astronomical year −2005) at Gonur Depe (magnitude 0.97) matches the astronomical configuration of “the new moon of the last month of autumn, [the moon in] the Fang lunar mansion.” Under naked-eye observation, although this eclipse was partial at Gonur Depe, the resulting abrupt drop in sky brightness was already extremely difficult to distinguish from a total eclipse by naked-eye perception (a sensory inference). Combining the axial isomorphism between the Gonur Depe palace-city (351° Right Pivot (Thuban) orientation) and the Erlitou palace-city (Tianyi orientation), evidence from dragon-serpent motif seals at Gonur Depe, ancient DNA evidence of population movement, clues regarding bronze tin-source resources, and the 4.2 ka climate event, this paper argues that the Xia dynasty was not a unilinear developmental trajectory but a wide-area royal authority system spanning an extreme east–west range. It proposes the falsifiable hypothesis that Gonur Depe and Erlitou were, respectively, the early Xia and late Xia royal capitals. The so-called “Western origin of bronze/horse-drawn chariots” is in fact a local observation based on linear artifact diffusion; in essence, it reflects the carrying and reorganization of technological nodes, populations, and resources within the wide-area system during the eastward return of the center of power. The Five Domains (Wu Fu) of the Yu Gong are a genuine record of ritual codification and administrative-office protocol within the wide-area royal authority. This framework constitutes a falsifiable working hypothesis; the ephemeris calculations are reproducible mathematical results, while certain archaeological inferences await further empirical corroboration from excavated material remains.
+
+Keywords: ephemeris back-calculation; Canon of Yao; Zhongkang solar eclipse; Gonur Depe; Erlitou; wide-area royal authority; Five Domains (Wu Fu) system; ancient genomics; tin isotope; seal iconography
+
+I. The Epistemic Foundations of Traditional Historiography and Archaeology
+
+1. The Projection of the Westphalian System
+
+Traditional narratives of ancient history confine the Three Dynasties of Xia, Shang, and Zhou to the middle reaches of the Yellow River. The crux lies not in specific conclusions but in the presupposed binary structure of “center–periphery”: any archaeological remains beyond present-day territorial boundaries are classified as “peripheral influences” or “local types” and are not permitted to participate in interpretation as endogenous components of the same civilizational range of activity. This structure is underpinned by the Westphalian conception of statehood that took shape in early modern Europe. It understands historical-geographical space in units of sovereignty and the state, projects the modern concept of national borders into the historical framework, and subjects history to a reverse-causal deconstruction.
+
+The parenthetical convention in international archaeological writing of “site name + modern country name” (e.g., “Gonur, Turkmenistan,” “Sintashta, Russia”) is the everyday form of this projection. It appears to be a matter of stylistic convention, but is in fact an epistemological presupposition: coordinates answer where the site is objectively located, whereas the country name answers which contemporary administrative jurisdiction it currently falls under—the latter has no direct correspondence to Bronze Age population movements, resource flows, or royal capitals.
+
+This paper terms it the epistemic violence of nomenclature. It does not establish historical geographical location through argumentation but through the pre-setting of labels; it first partitions space, then lets “diffusion” operate across the partitions. The following discussion of the Zhongkang solar eclipse, Gonur Depe, bronze and horse-drawn chariot technology, and the Xia dynasty’s Five Domains all takes the stripping away of this framework as a precondition. Once this framework is stripped away, “Western origin” and “eastward transmission” are no longer questions of internal versus external diffusion between civilizations, but are originally questions of movement within the same wide-area range of activity.
+
+What can independently test this conclusion pending verification is neither artifact genealogy nor textual exegesis and commentary, but ephemeris back-calculation—because the physical orbital trajectories of celestial bodies are not constrained by any human definitions or modern national borders.
+
+II. The Indigeneity of Huaxia Civilization
+
+1. The authoritative formulation of the National Cultural Heritage Administration divides traces of human activity on the Huaxia land into three strata: “a million-year history of humanity, a ten-thousand-year history of culture, and a five-thousand-year history of civilization.”
+
+First, the million-year history of humanity. Five rounds of excavation at the Longgupo site in Wushan, Chongqing, have yielded over 3,000 stone artifacts distributed across 18 cultural layers, with paleomagnetic dating exceeding 2 million years, accompanied by fossils of 118 mammalian species and bone tools bearing processing traces. The hominin/ape attribution of the mandibular fossil remains disputed in paleoanthropology (as discussed by scholars such as Wu Xinzhi, Ciochon, and Ni Xijun); this paper does not infer civilizational lineage therefrom and cites it only as collateral evidence for a million-year temporal coordinate.
+
+Second, indigenous continuity at the stage of modern human origins. The Mengxihe site complex in Ziyang, Sichuan (80,000–60,000 BP), selected among the “Top Ten National Archaeological Discoveries of 2024,” belongs to the Middle Paleolithic—the so-called “modern human evolutionary bottleneck.” The site has yielded over 30,000 stone artifacts, over 180,000 faunal remains, over 60,000 plant seeds and fruits, as well as wooden and bone tools; it contains the world’s earliest walnuts and the medicinal plant Sambucus chinensis, pushing the food “Broad Spectrum Revolution” back to the Middle Paleolithic; systematic incisions and perforations on stone, bone, and wooden artifacts constitute the first concentrated evidence of their kind in East Asia.
+
+The “East Asian evolutionary bottleneck,” together with “civilization from the West” and “unilinear evolution,” belongs to the same temporal narrative structured around “center–diffusion.” The indigenous continuous sequence at Mengxihe demonstrates that the technological complexity and behavioral modernity of East Asian populations during this period were not lower than those of other regions. These two strata provide the temporal substrate for the subsequent sequence of civilizational elements and do not participate in capital-city inference.
+
+Third, before arguing for the wide-area range of the Xia dynasty, the question of “civilization from the West” must first be explicitly examined and distinguished.
+
+The million-year history of humanity and the modern human origins stratum, together with the continuous material sequence from approximately 10,000 to 4,000 BP in East Asia, show—across the four dimensions of agriculture, symbols, cosmology, and power architecture—the indigenous temporal sequence of Huaxia civilization:
+
+Shangshan Culture (ca. 10,000–8,500 BP): The Qiantang River basin already exhibits the world’s earliest evidence chain of rice agriculture, constituting a complete prototype of an agricultural society.
+
+Jiahu site (ca. 9,000–7,500 BP): Yielded the world’s earliest seven-note bone flutes, carbonized rice, incised symbols, and physical evidence of turtle-shell divination. This demonstrates that mid-Neolithic Huaxia ancestors already possessed the capacity for complex symbol production.
+
+Dadiwan Culture (ca. 8,000–7,000 BP): The earliest painted pottery appeared on the Longxi Plateau, together with confirmed cultivation of broomcorn millet, laying the foundation for northern dryland agriculture.
+
+Lingjiatan jade plaque (ca. 5,500–5,300 BP): The eight-pointed star motif and concentric-circle composition on the jade plaque are regarded as material carriers of the concept of the “celestial pole” and the hemispherical-dome cosmology.
+
+Liangzhu ancient city (ca. 5,300–4,300 BP): The due north–south orientation of the city layout, the vast hydraulic system, and the observatories at Yaoshan and Huiguanshan established a state-level power center and an institutionalized astronomical observation system.
+
+Taosi observatory (ca. 4,300–3,900 BP): Thirteen observation slots were used to determine solar terms and regulate agricultural seasons, making it one of the world’s earliest official observatories.
+
+Fourth, the core paternal haplogroup of the Huaxia population, O-M122 (O2), accounts for over 50% of modern Han Chinese, and its three key downstream sub-branches each account for 12%–17% of Han Chinese, jointly constituting the core paternal lineage of Huaxia. This haplogroup originated in southern East Asia approximately 25,000–30,000 years ago, spread northward into the Yellow River basin approximately 25,000 years ago, and during the Neolithic (approximately 6,000 years ago) its three “super-ancestor” branches expanded rapidly, with their descendants to this day accounting for over 40% of Chinese males—highly consistent with the population explosion of early Huaxia agricultural civilization. Ancient samples from the Western Zhou period at Hebi, Henan, show an extremely high proportion of O-M122, highly consistent with the paternal structure of modern northern Han Chinese; ancient DNA studies of Neolithic sites in the Yellow River basin (such as Yangshao and Longshan cultures) show that O-M122 was the core paternal marker of populations during that period, highly coinciding with the origin area of Huaxia civilization.
+
+The temporal depth and developmental continuity presented by this series of remains are sufficient to refute the “civilization from the West” narrative on archaeological grounds. The roots of Huaxia civilization have always grown in the land of East Asia. Gonur Depe and its culturally isomorphic sphere are not the “source” of Huaxia civilization but proof of the wide-area activity of an indigenous Huaxia civilization. Huaxia civilization has its roots in the East and a vast range; the hypothesis of an exogenous origin of civilization is categorically rejected.
+
+Figure 1  Autochthonous distribution of the roots of Huaxia civilization (c. 10,000–4,300 BP)
+
+III. Ephemeris Back-Calculation: A Logically Coherent Hypothesis Pending Verification
+
+1. The Minimal Range of Activity Implied by the Four Mid-Season Culminating Asterisms
+
+The Canon of Yao (Shangshu·Yaodian) records: “[He] separately charged Xi and He to reside in the four quarters.” This reflects not an exploration starting from zero but an institutionalized astronomical verification conducted within an existing wide-area framework. Using the Star Bird (Alphard) and Star Xu (β Aquarii) as criteria, this paper conducts a dual-track calculation employing the 2000 BCE ephemeris, the IAU 2006 precession model, and the Schaefer 1990 naked-eye limiting-magnitude model:
+
+Track A—strict instantaneous upper-culmination criterion: no solution. At the spring equinox, when the Star Bird culminates, the solar altitude is approximately −1.4° to −1.8°; at the autumn equinox, when Star Xu culminates, the sun remains above the horizon.
+
+Track B—naked-eye visibility criterion: conditionally valid. Star Xu is relatively faint (V ≈ 2.90), and one must wait approximately 0.9–1.1 hours after upper culmination. The robust intersection of the two tracks lies at 20°–30° N.
+
+It must be specially noted that the four mid-season culminating asterisms criterion can physically constrain only the observational latitude band (20°–30° N) and cannot, on the basis of stellar culmination alone, directly fix longitude. However, the east–west wide-area span argued in this paper has a solid textual basis—it is a reasonable conclusion jointly inferred from the four-site coordinated observational verification system established by the Canon of Yao’s “separately charging the four sons to reside in the four quarters.” The four locations were fixed first; the four sons set out afterward. Basic calendrical common sense shows that without large east–west-spanning fixed-point coordinated observation, naked-eye observation from a single location over years and months alone could not, before the maturation of astronomical observation systems, have precisely established the “two equinoxes and two solstices”—the initial astronomical calendrical system. Therefore, the documentary records of four-site coordination, jointly with the ephemeris constraints, support (as a working hypothesis) the proposition that the range of activity of Huaxia ancestors covered the vast expanse of the Eurasian continent; a longitudinal span cannot be “physically locked” by the single dimension of stellar culmination alone.
+
+Regarding the specific geographical anchors of the “Four Extremities” (Si Biao) in the Canon of Yao, modern archaeoastronomy also offers important reconstruction attempts. Researcher He Nu of the Institute of Archaeology, Chinese Academy of Social Sciences, based on the gnomon-shadow measurement system at the Taosi site, has proposed a set of “Four Extremities” coordinate hypotheses: Qingdao, Shandong (ancient Yuyi) in the east; Yangjiang, Guangdong (ancient Jiaozhi) in the south; Latakia, Syria (ancient Liusha) in the west; and the Laptev Sea, Russia (ancient Youdu) in the north, as the four terminal points. Although this system remains an academic hypothesis, its east–west span is approximately 7,000 km and its north–south span is approximately 6,113 km, deviating from the records of pre-Qin ancient texts by only about 6%, and it forms a high degree of spatial resonance with the wide-area activity belt back-calculated through the ephemeris model in this paper, providing collateral corroboration for the grand geographical scale of ancient Huaxia astronomical geodesy. More direct collateral evidence comes from a top-tier Western academic institution: the Victoria and Albert Museum (V&A) in the United Kingdom, on the official English display panel of its China gallery, states: “The land of China extends from Siberia to the Tropics, from the shores of the Pacific to the heart of the Eurasian continent.” This large-scale spatial cognition spanning ten thousand li is by no means encompassable by the “insular Central Plains” model, and provides collateral corroboration for the grand geographical scale of ancient Huaxia astronomical geodesy.
+
+Figure 2  Schematic diagram of the minimum range of activity of the Huaxia ancestors (based on the naked-eye visibility criterion for the four mid-season culminating asterisms in the Canon of Yao)
+
+2. The Zhongkang Solar Eclipse and the Early Royal Capital Hypothesis
+
+On the specific question of the “Zhongkang solar eclipse,” academia finds itself in a state of “Schrödinger’s Yin Zheng”: the Xia–Shang–Zhou Chronology Project treats it as a basis in reliable history when reckoning dates, yet when confronted with its physical constraint—“the Sun and Moon did not gather in Fang”—it seeks to evade the issue by dismissing the text as a “pseudo-archaic text.” If the Yin Zheng is forged, then none of the Chronology Project’s four candidates has any ground to stand on; if the Yin Zheng is genuine, then the ephemeris will prove that all four of its candidates lie outside the visible sky. There exists, of course, another hypothesis: that the eclipse recorded in the Yin Zheng was fabricated by later historians through backward inference from ephemerides. If this hypothesis holds, the present astronomical evidence is invalidated; but this hypothesis would need to explain why later retrocalculation happened to lock onto the 2006 BCE eclipse in Central Asia rather than one visible from the Central Plains.
+
+Ephemeris back-calculation shows that for the four candidate years favored by the Chronology Project—2043, 2019, 1970, and 1961 BCE—the deviation between the Sun’s right ascension at the time of eclipse and the Fang lunar mansion (π Scorpii) ranges from 10.6° to 51.3°, inconsistent with the record that “the Sun and Moon did not gather in Fang.” A year-by-year scan of last-month-of-autumn new moons from astronomical year −2500 to −1500 (fixing Gonur Depe and Luoyang as two stations) yields 147 full-timeline candidates, 8 of which pass the physical and station conditions. After additionally applying the Fang tolerance and the early Xia chronological framework (BC2100–1900), only −2005 passes all criteria. Among the 27 candidates in that window, this is likewise the only one. This event was total globally; at Gonur Depe (38.2132° N, 62.0370° E) it was a deep partial eclipse locally, with magnitude 0.9718 and solar altitude +15.2°, while Luoyang at the same time lay below the horizon and saw nothing.
+
+The site lies approximately 230 km south of the centerline of the path of totality, with a maximum magnitude of 0.97. Under naked-eye observation, a magnitude of 0.97 and a theoretical total eclipse (magnitude 1.02) would be extremely difficult to distinguish by naked-eye perception (a sensory inference, not a precise optical measurement)—an abrupt plummet in sky brightness, a sudden plunge in temperature, and ensuing mass panic. This perfectly explains the on-site conditions recorded in the Yin Zheng: “the blind performed on drums, the village elders galloped, the common people ran.” Calculations show that the local maximum at Luoyang occurred at 20:24 Beijing Time (UT 12:24; Luoyang local mean time approximately 19:54), with solar altitude approximately −25.1°; the Central Plains had already entered night and could not see it. Whether those who recorded this eclipse were Xia dynasty ancestors requires follow-up determination by academia and the archaeological community within the institutional system.
+
+Figure 3  Total solar eclipse path: October 14, 2006 BC
+
+Table 1  Candidate years of the Xia–Shang–Zhou Chronology Project versus right-ascension deviations for “the Sun and Moon did not gather in Fang”
+
+Year	Eclipse date (Julian calendar)	Solar right ascension α_sun	Right ascension of Fang 1 (π Sco)	Deviation Δα (angular distance)	Visibility at Luoyang (magnitude/altitude)
+BC2043	BC 2043-10-03	173.6°	184.4°	−10.8° (14.9°)	No total eclipse (0.80/+27.6°)
+BC2019	BC 2019-12-06	236.1°	184.7°	+51.4° (51.3°)	No total eclipse (0.91/+18.1°)
+BC1970	BC 1970-11-05	205.0°	185.3°	+19.6° (19.6°)	No total eclipse (0.81/+42.1°)
+BC1961	BC 1961-10-26	196.1°	185.4°	+10.7° (10.6°)	No total eclipse (0.84/+44.4°)
+BC2006	BC 2006-10-14	184.2°	184.9°	−0.7° (5.8°)	Invisible (−25.2°); at Gonur Depe 0.97/+15.2°
+
+Note: Right ascensions are apparent right ascensions at the time of global maximum eclipse (UT), referred to the true equator of date; Fang 1 is taken as π Sco (HIP 78265, J2000 right ascension 239.713°), reduced to the corresponding epoch with the IAU 1976 precession. Values in parentheses are the great-circle angular distances between the Sun and π Sco; because π Sco lies about 6° south of the ecliptic, the angular distance slightly exceeds the absolute value of the right-ascension difference. For the four candidates, Δα ranges from −10.8° to +51.4° and the angular distance from 10.6° to 51.3°, equivalent to a displacement of the Sun from Fang of about 11–51 days of motion; BC2006 alone gives −0.7° (angular distance 5.8°) and is the only case falling in the “last month of autumn, Sun in Fang” interval. The magnitudes and solar altitudes at Luoyang are taken at that candidate’s local maximum at Luoyang and recomputed with the SMH2016 ΔT model: all four candidates yield a visible partial eclipse and no total eclipse; at the local maximum at Luoyang in BC2006 (20:24 Beijing Time, 12:24 UT), the Sun stood at altitude −25.2° (below the horizon, invisible), whereas at Gonur Depe (38.2°N, 62.2°E) the magnitude was 0.971 at altitude +15.2° (evening, azimuth 255°).
+
+3. Cultural Isomorphism Between Gonur Depe and Erlitou
+
+1. Gonur Depe: The south mound’s axis is approximately 351°, with an orientation precision superior to the Right Pivot (Thuban) benchmark—a direct geometric solution to the ideal celestial pole. Its bronze assemblage consists mainly of forged weapons and small implements, with emphasis on weights and measures and passage control, representing the embryonic form of bronze technology.
+
+2. Erlitou: The palace-city axis runs 4°–6° west of north, aligning with Tianyi (Taiyi)—a “standard update” driven by precession. It possesses the earliest bronze assemblage and pottery-mold workshops, with emphasis on ritual vessels and sacrificial monopoly, representing the mature form of bronze technology.
+
+The comparative analysis of this study shows that the Gonur Depe and Erlitou sites exhibit a high degree of “cultural-trait isomorphism” in the construction of early royal space, specifically embodied in the following three highly decisive dimensions:
+
+1. Cultural isomorphism of astronomical orientation benchmarks. Both the Gonur Depe south mound and the Erlitou palace-city demonstrate extremely high-precision astronomical orientation capability. Gonur Depe takes the pole star Thuban as its primary reference, solving for the ideal celestial pole; the Erlitou site takes the post-precessional pole star Tianyi as its orientation benchmark. This switch of pole-star benchmark from Thuban to Tianyi is powerful evidence that Huaxia ancestors had precisely grasped the law of precession—the core technique of “observing celestial phenomena to regulate time, and using Heaven to determine Earth”—and represents the institutional continuation and flexible application of this technique across different regions. The comparison here is not merely engineering geometry. The succession from Thuban to Tianyi (Taiyi) is not only an astronomical phenomenon of axial precession but also a coordinate reset of the Huaxia “Ziwei Enclosure” astro-political order across vast space and time. “As the North Star, which remains in place while all other stars pay homage to it”—this astronomical grammar, which binds the royal central axis to the pole star as if by destiny, has no parallel anywhere on the Eurasian continent. Gonur and Erlitou share the same mandate-of-Heaven worldview and cosmology. The so-called “convergence theory” is utterly incapable of explaining this civilizational substrate code, which carries strong political exclusivity and ritual-order legitimacy. Of course, academia may propose a competing explanation: that the orientations of the two structures arose from independently developed convergent evolution. But convergent evolution is merely one possible explanation; it cannot automatically acquire the status of priority acceptance without argumentation.
+
+2. Examination and Falsification of the Nature of Sacrificial Architecture (Ancestral Temple vs. “Temple”)
+
+Traditional Western archaeology has often defined the core sacrificial area of the Gonur Depe south mound as a religious “temple” (temenos). However, the site has to date yielded no clear divine subject (such as a figurative deity statue or inscriptions corresponding to a pantheon), and its flourishing period predates the known formation of Zoroastrianism. More critically, in architectural form this area is not a flat-ground temple but an “elevated platform architectural complex” with high, thick enclosing walls and stairs.
+
+Combining astronomical orientation with bronze handicraft characteristics, Western academia’s “temple theory” has been falsified under the dual premises of the absence of divine-subject remains and its inability to explain the elevated platform astronomical observation attributes. Once the “temple” determination is removed, the only civilizational context to which this elevated platform complex points is the political nerve center of early Huaxia royal authority—“severing the Earth–Heaven conduit and monopolizing the Mandate of Heaven”—namely, the ancestral temple (pending further archaeological corroboration). It must be specially noted that the burden of proof for such hard material evidence lies with institutional archaeology and academic bodies, not with independent researchers outside the system.
+
+3. Cross-Temporal Continuity and Synchronous Resonance of the Core Totem (Serpentine Dragon Belief)
+
+The serpentine dragon, as the core totem of Huaxia, already has a fairly solid scholarly argumentation. Wang Zhenzhong, starting from the graphonomic structure of the character “Yu” (禹) and totem theory, argues that the serpentine dragon was the totem of the Xia royal clan; Yuan Guangkuo points out that the abundant excavation of dragon-motif remains at Erlitou corroborates the exclusive association between dragon worship and Huaxia culture.
+
+Placing this core cultural identifier of Huaxia—already anchored by scholarly consensus—within the “Wide-Area Huaxia” framework, the logic becomes immediately clear: if the early Xia royal capital was Gonur Depe (ca. 2300–1700 BCE), then the serpent-motif seals and artifacts ubiquitously present in its cultural sphere (BMAC) and the painted dragon plates excavated at the Taosi site in East Asia (ca. 2300–1900 BCE) are highly coincident in time. This synchronous totemic resonance across thousands of kilometers is precisely the indisputable fact of the Huaxia wide-area royal authority system existing in parallel at the eastern and western ends of the continent!
+
+Gonur Depe and Erlitou partially overlap in chronology; both belong to early Bronze Age power centers, exhibiting echoes of a substrate paradigm in capital planning, hierarchical order, burial foundation (deep-pit shaft burial), and ceremonial architecture, while simultaneously occupying different maturity stages of the civilizational process, with significant institutional differences. Both take a centralized power core as their skeleton, rely on city walls and spatial zoning to mark hierarchy, base mainstream burials on rectangular deep-pit shaft graves, mark high-status burials with scarce precious artifacts, establish independent sacrificial ritual areas, and both command orientation surveying, large-scale earthworks, and high-end handicraft control. The differences reflect the continued evolution of the ritual-order backbone and regional path divergence: Gonur Depe features mud-brick palace clusters, discrete water-and-fire ritual structures, and an oasis trade hub, its ritual system retaining pluralistic archaic sacrificial traditions with prominent cremation, animal sacrifice, and fire rituals, and it had not yet formed a stable bronze-vessel ritual sequence or a systematic state calendar-promulgation facility; Erlitou, by contrast, represents the mature leap of dynastic state ritual order, marked by a grid-pattern road network dividing the capital into a “well-field” grid, multi-courtyard rammed-earth palace chambers, and the monopolistic layout of state-run bronze-casting and turquoise workshops, establishing a dynastic artifact-use system centered on bronze ritual-vessel assemblages, jade ritual vessels, and turquoise heavy artifacts, and forming stable hierarchical gradational norms. Erlitou currently shows no specialized observatory remains; the royal authority’s astronomical-calendrical foundation is more internalized in capital orientation planning and sacrificial sequencing rather than independent observation-and-time-regulation structures; burial practices continue the deep-pit shaft tradition, with the special phenomenon of residential-burial integration within the palace zone, and noble status marked by combinations of bronze wine ritual vessels, jades, and cinnabar, with burial customs convergent and standardized, abandoning the diverse cremation and secondary-burial ritual variants seen at Gonur Depe. In sum, the commonalities between the two may be regarded as clues to a shared substrate paradigm of early royal ritual order, while the differences show the ritual system continuously contracting and crystallizing from pluralistic, dispersed ritual traditions toward an integrated, standardized dynastic ritual-music institution; this comparison is merely a paradigm-isomorphism hypothesis at the level of archaeological phenomena and does not equate to population homology, pending further empirical verification through ancient genomics, isotopes, and artifact-diffusion chains.
+
+As the 4.2 ka climate event drove the eastward reorganization of the center of power, the wide-area royal authority contracted. The serpentine dragon belief ultimately achieved its highest-order institutionalization and ritual-vessel presentation on the turquoise dragon-form artifact at Erlitou (ca. 1750–1530 BCE). From the “synchronous resonance” of Gonur Depe and Taosi to the “ultimate sedimentation” at Erlitou, the continuity of this totemic thread poses a serious challenge to the traditional understanding of “single-point origin, unilinear evolution,” and provides dual evidence—spiritual belief and material culture—for the grand configuration of Wide-Area Huaxia.
+
+Thus, from Gonur Depe to Erlitou, from Right Pivot (Thuban) orientation to Taiyi orientation, from the “high-platform building complex” to the Erlitou palace-city—the earliest civilizational code of Huaxia civilization proves that the early form of Huaxia civilization was by no means an isolated tribal confederation, but a wide-area power system spanning the continental interior, with “astronomical observation” as its legitimacy nexus, “ancestral temple and state altars” as its political core, the “serpentine dragon” as its shared spiritual totem, and “deep-pit shaft burial” as its mortuary foundation.
+
+(Note: This inference is not derived from a single dimension alone, but is a judgment obtained under the joint constraints of multiple factors: the eclipse-visible site, the architectural astronomical grammar, the bronze industry configuration, the serpentine dragon, and deep-pit shaft burial.)
+
+Table 2  Structural isomorphism of power at Gonur Depe and Erlitou
+
+[This table is presented as a plate in the PDF/DOCX; see Table2_Text_Transcript.txt for the full text.]
+
+Note: Dates are broad reference ranges; the site's stratification follows archaeoastronomical measurements in Margiana; the turquoise dragon-shaped object was excavated in 2002 from Tomb 3 at Erlitou. ①–⑤ denote five sets of isomorphic items: ① Pole–Dragon, ② Fire–Ritual, ③ Communication–Sacrifice, ④ Object–Ritual, ⑤ Assembly–Celestial body.
+
+Figure 4  Comparison of the 351° axis of the South Mound at Gonur Depe with the Tianyi orientation of the Erlitou palace city
+
+IV. An Analysis of the Administrative Obligations and Tributary Protocols of the Five Domains (Wu Fu) in the Yu Gong and the Hypothesized Corresponding Regions Pending Empirical Verification
+
+The Doubting Antiquity School, adhering rigidly to modern surveying standards, nitpicks the “five hundred li” and arrives at the absurd conclusion that “the Five Domains are fictitious.” In fact, the Five Domains are essentially a system of administrative duties and ritual rhetoric characterized by “proximity-to-distance gradation and equal-difference diminution.” The Canon of Yao’s statement that “Its glory illuminated the Four Extremities, resonating with both Heaven and Earth” is precisely the best footnote to this wide-area royal authority’s radiation range. With Gonur Depe as the center, its physical radius covers approximately 2,500 km of the Asian interior. Peripheral nodes participated in the system’s operation through administrative duties and tribute.
+
+Mainstream academia often dismisses the Five Domains of the Yu Gong as “Confucian idealized fantasy,” yet remains silent about those hard-core tribute items in the text that lie entirely outside East Asia. If the Yu Gong were purely a figment of Warring States scholars’ imagination, whence came its list of rare products spanning ten thousand li?
+
+Geological and archaeological facts provide strong counter-evidence: the “langgan” tribute of Yongzhou, through cross-examination of philology and geology, most probably refers to the lapis lazuli belt of Badakhshan, Afghanistan; the “three grades of metal”—the copper of Almalyk, the tin of Mushiston, and the lead of Leninogorsk—point directly to the mineral resources of the bronze industry, which the Central Plains geologically lacked and had to rely on Central Asia for supply; there are also “Black Water, Weak Water, Flowing Sands” and other typical Central Asian endorheic rivers and arid desert landforms. Coupled with the continental-scale ecological span from the “fur garments” of the far north to the “plant-fiber garments” of the far south, this is by no means a logistics network that an isolated Central Plains tribal confederation could have generated.
+
+In sum, the Five Domains of the Yu Gong are by no means fantasy; they are the Xia dynasty’s early geo-political-economic archive of wide-area royal authority spanning the continental interior—a detailed list of administrative duties and resource allocation for the wide-area system. Those “tribute items not from East Asia” are precisely the hardest physical evidence challenging “Central Plains centrism.”
+
+(1) Parallel Collateral Evidence from Tin Resources
+
+Networked allocation of tin resources: A basic geological fact is that the East Asian interior lacks high-grade ancient tin deposits capable of sustaining state-level large-scale bronze industry. In contrast, large tin belts are distributed across the Altai, Semirechye (Zhetysu), and Bactria regions of Central Asia. Dating of the Musiston tin deposit in Tajikistan indicates that its large-scale mining and smelting period was 2450–1935 BCE. This chronology rules out the simple hypothesis that Erlitou directly drew on contemporaneous ore from this mine. But the mine proves that well before the formation of Erlitou royal authority, Central Asia had already developed a mature tin-mining and export industry, with tin ingots entering the circulation network of the Eurasian interior. Metallic tin is a strategic material that can be stockpiled and repeatedly transferred and redistributed.
+
+Observing the foregoing ephemeris constraints, site-hierarchy chronology, mineral extraction records, and climatic-environmental clues in combination, an internally coherent historical possibility can be constructed: Gonur Depe, as the highest-order central settlement, had a handicraft system encompassing metal smelting and strategic metal allocation. Over a time scale of several centuries, from the Amu Darya eastward to the Hexi Corridor and thence to Erlitou, populations, crops, and material remains maintained bidirectional, back-and-forth movement.
+
+(2) Administrative-Duty Correspondence of Key Sites as Reference Points
+
+a. Sumer (Mesopotamia): Cylinder seals bearing Sumerian inscriptions have been excavated at Gonur Depe. In the Five Domains topological hypothesis, such regions belong to the “Yao Domain” or “Huang Domain.” Clay tablet documents and seals have been archaeologically excavated.
+
+b. Mohenjo-daro (Indus Valley): Seals bearing Indus Valley characteristics have been excavated at Gonur Depe. According to the original meaning of the Yu Gong’s Five Domains—which grades by “administrative duty” and “haltering-and-bridling” (羁縻) rather than by “distance” and “subordination”—Mohenjo-daro lies within the geographical interval of the Sui Domain. Its high standardization in weights, measures, and construction regulations functionally corresponds to the Sui Domain’s duty of “surveying culture and education” (揆文教); however, the dimension of “vigorous martial defense” (奋武卫) lacks empirical evidence. It is therefore judged as a “structural similarity under partial administrative-duty correspondence.”
+
+Viewed from the perspective of institutional archaeology, the essential function of the seal lies in the authentication of authority and the administrative sealing of documents. The development of the Huaxia seal institution (epigraphy and seal studies) is the most complete and orderly in transmission: from Neolithic pottery paddles, through the bronze seals of Erlitou and Yinxu, through the Zhou and Qin official-seal systems, down to the Imperial Seal of State Transmission established by Qin Shi Huang. In Huaxia political grammar, “the seal is trust” (印者，信也); the seal was never a commoner’s accounting tool but the highest materialized carrier of central royal authority conferring the Mandate of Heaven and legitimacy upon localities.
+
+c. Sapalli Tepe (Central Asian isomorphic node): This site was once labeled by Western academia as an “independent culture,” yet it has yielded Bombyx mori cocoons dating to approximately 2000 BCE, mulberry charcoal, and silk fabric fragments produced using the traditional Chinese plain-weave technique, accompanied by broomcorn millet. Silk production technology already existed in southern Central Asia approximately 4,000 years ago—the earliest definitive record of sericulture and silk weaving outside the present territory of China. It is noteworthy that Gonur Depe, as the royal core, has not yielded actual silk objects, whereas Sapalli Tepe yielded the three-piece assemblage of silk production. This precisely reflects the division-of-labor logic of early wide-area royal authority: core capitals monopolize the Mandate of Heaven, ritual order, and royal-level consumption, while different nodes undertake raw-material production and initial-stage processing.
+
+d. Sintashta, Arkaim, and Karasuk (Eurasian steppe):
+
+Sintashta: Remains of developed bronze smelting and the earliest spoked-wheel chariot find site.
+
+Arkaim: Located in the southern Ural steppe, Arkaim is the core of the Sintashta culture’s “land of cities.” Its site exhibits a highly planned concentric/square composite city layout and possesses clear solstitial and pole-star orientation features. This node not only possesses the Eurasian steppe’s earliest large-scale chariot and bronze weapon production system but also, in city construction and astronomical observation, forms a “techno-power” isomorphism with Gonur Depe and Erlitou. It proves that wide-area power at the northern periphery (in the Yao/Huang Domain direction) already possessed a central control capability integrating military, metallurgical, and astronomical functions.
+
+Karasuk: Shang dynasty Yinxu horse-drawn chariots bear strong Karasuk stylistic features (such as bow-shaped implements), but they are not independent civilizational sources; they are technological nodes internal to the system.
+
+Radiocarbon dating at Sintashta clusters around approximately 2000–1800 BCE; the Arkaim settlement around 2000–1750 BCE. The flourishing period of Gonur Depe is approximately 2300–1700 BCE, and the BMAC network experienced drought and abandonment after the 4.2 ka event. The two curves are almost synchronous.
+
+e. The northwest passage of Gonur Depe: The site cluster along the Uzboy River east of the Caspian and the Potapovka culture constitute oasis and mining nodes connecting to the southern Ural steppe—the northwest transportation line for conveying bronze raw materials and horses.
+
+f. The bronze smelting-and-casting technology arc (northwest and Iranian plateau networks): To the northwest and southwest periphery of Gonur Depe, a series of nodes mastering mature bronze smelting-and-casting technology are distributed, constituting the material foundation on which the wide-area network operated. Although these nodes may not possess astronomical orientation axes like those of core capitals, they were all incorporated into the administrative-duty circulation of “bronze technology”:
+
+The Caucasus arc includes Kültepe in Azerbaijan (approximately 39.2° N, 45.4° E; arsenical copper weapons excavated), Shengavit in Armenia (approximately 40.2° N, 44.5° E; arsenical copper settlement), and Areni-1 (approximately 39.7° N, 45.2° E), as well as Murat Höyük in eastern Anatolia (approximately 38.9° N, 41.3° E; stone molds and crucibles discovered). These nodes, during approximately 2500–2200 BCE, undertook the key duty of supplying arsenical copper and early bronze materials to the wide-area network. The Iranian plateau arc includes Tepe Hissar (approximately 36.2° N, 54.3° E; possessing copper-based alloy co-smelting technology), Shahr-i Sokhta (approximately 30.6° N, 61.3° E; using crucible copper smelting), and Godin Tepe (approximately 34.5° N, 48.1° E; continuous smelting-and-casting remains spanning the third millennium). They constitute the copper-smelting corridor connecting Mesopotamia and the Indus Valley.
+
+These scattered smelting-and-casting nodes are by no means isolated “independent civilizational origins” but technological nodes of the wide-area royal authority system at the periphery (Yao/Huang Domains). The metal resources they produced flowed continuously through steppe corridors into core centers such as Gonur Depe and Erlitou, becoming the material cornerstone of the Xia dynasty’s ritual order and military system. As the 4.2 ka climatic drought event intensified and changes in the Murghab River system caused a decline in Gonur Depe’s ecological carrying capacity, if—against this background—a cross-regional shift of the center of power occurred, then the ritual traditions bound to it, the specialist artisan communities, the long-accumulated metallurgical techniques, and the metal reserves sedimented within the system could all potentially have undergone geographical displacement together with the power core. This evidence chain, jointly constructed from multiple strands of remains, precisely answers three long-suspended archaeological questions: first, the mature bronze ritual-vessel handicraft at Erlitou appears abruptly, yet a complete gradualist technological evolution chain is difficult to observe locally; second, how a large-scale bronze-casting industry could be sustained given the lack of tin resources in the East Asian interior; third, those “tribute items not from East Asia” now have a reasonable explanation.
+
+Figure 5  Schematic diagram of the spatial topology of the “duties” of the Five Domains (Wu Fu) in the Yu Gong, centred on Gonur Depe (working hypothesis)
+
+V. Climate-Driven Spatial Reconfiguration and the “Cultural Isomorphism Corridor”
+
+Following the 4.2 ka climatic drought event, the ecological carrying capacity of Gonur Depe declined, and the power core was reorganized from west to east. In the course of this eastward power reorganization, the movement of artifacts was accompanied by the carrying and reconstruction of Mandate-of-Heaven legitimacy and the royal institutional system—this is the spatial reconfiguration of the Huaxia power system under conditions of ecological catastrophe.
+
+According to radiocarbon dating and the core criteria of “astronomical orientation + ancestral-temple ritual order,” a clear “Cultural Isomorphism Corridor” can be discerned: Gonur Depe (origin point)—Sapalli Tepe—Xiabandi cemetery at Tashkurgan—Liushui cemetery at Qiemo—Tianshanbeilu cemetery at Hami—Huoshaogou at Yumen—Xichengyi at Zhangye—Nanzuo in southeastern Gansu—Shimao in northern Shaanxi—Taosi in Shanxi—ultimately sedimenting at Erlitou in Yanshi, Henan.
+
+It must be specially pointed out that the wide-area royal authority centered on Gonur Depe was not a unipolar “unilinear extension.” In the Eurasian continent at the end of the third millennium BCE, Gonur Depe (the western-pole center) and Taosi in East Asia (the eastern-pole core) constituted the two major power anchors of the wide-area system. The Taosi site likewise possesses a world-class observatory, hierarchically strict ritual vessels, and royal capital regulations. The two share the substrate civilizational code of “observing celestial phenomena to regulate time, and using Heaven to determine Earth.” It is precisely this “east–west dual-core” structure spanning ten thousand li that laid a deep institutional and geopolitical foundation for the smooth eastward shift of the power center from Gonur Depe to Erlitou after the 4.2 ka climate event.
+
+Figure 6  Multi-node radiocarbon coexistence plot of the “cultural isomorphism corridor” of Xia-period wide-area royal authority
+
+Note: “BC2005” in the figure is the astronomical year, i.e., 2006 BC. The red dashed line marks the deep partial eclipse at Gonur Depe (magnitude 0.97); the total-eclipse path centre was at 41.5°N, 60.0°E.
+
+Figure 7  Schematic of the cultural isomorphism corridor (c. 2300–1500 BCE). Schematic nodes are not exhaustive.
+
+VI. Methodological Analysis: A Methodological Reflection on the Mainstream Paradigm
+
+In current ancient-history and archaeological scholarship, there has long existed a severe paradigm asymmetry and interpretive double standard—the core shackle constraining research on Xia dynasty wide-area royal authority and perpetuating the “Central Plains single-point theory.”
+
+Mainstream academia consistently employs “convergent evolution, cultural exchange, and technological diffusion” as universal explanatory devices, forming a set of fallback logic that requires no empirical evidence, no probability verification, and enjoys permanent exemption: whenever astronomical orientation, ritual architecture, or bronze craftsmanship appears at a Central Plains site, it is by default attributed to native Huaxia orthodox transmission; whenever a completely homogeneous, isomorphic, and logically identical construction system and technological configuration appears in Central Asia or the Eurasian interior, it is without hesitation and without burden of proof crudely attributed to “independent convergent evolution,” “cross-regional cultural diffusion,” or “external technological influence.”
+
+This paradigm suffers from fatal logical flaws and scholarly injustice:
+
+First, evidence-free exemption. The mainstream has never statistically computed or verified the probability of synchronous convergence across multiple independent dimensions. A single artifact’s similarity may be attributed to accidental convergence, but the ephemeris back-calculation of the Zhongkang solar eclipse, the astronomical orientation grammar, the ancestral-temple architectural template, the population-genetic corridor, the tin-resource channel, and the seal-based authority institution—multiple independent lines of evidence—all converge along the single power axis of “Gonur Depe–East Asia.” When multiple independent lines of evidence converge synchronously at high density, the probability of coincidental convergence deserves serious probabilistic scrutiny; it should not be dismissed with a single phrase of convergent evolution as a direct conclusion.
+
+Second, double standards and paradigm bias. The mainstream grants unlimited tolerance to its own “Central Plains single-point Xia capital theory”: Erlitou has no matching ancient astronomical phenomenon, cannot explain the Canon of Yao’s wide-area astronomical observation, cannot explain the Central Plains’ bronze tin-source gap, cannot explain homologous ritual-order features—all are self-exempted under rubrics such as “limitations of the age,” “fabricated historical sources,” or “cultural exchange.” Yet if this set of hypotheses proposed by independent researchers outside the system were to be subjected to an ultra-rigorous double standard—ignoring the hard physical constraints of ephemerides, ignoring the convergence of multi-dimensional evidence, and mounting a wholesale rejection on the simple grounds of “convergence and diffusion”—that would in essence be paradigm hegemony, not an empirical conclusion.
+
+Third, reversed causality and presupposed partitioning. The underlying presupposition of all mainstream explanations is the result of domestication by the Westphalian modern national border: first, the continuous Eurasian geopolitical space of antiquity is cut apart by modern national borders; then “domestic/foreign, East/West, inside/outside” are forcibly defined; finally, population movement, resource allocation, and ritual-order transmission internal to the system are distorted into external diffusion between civilizations.
+
+This paper hereby explicitly proposes the principle of scholarly parity: in the absence of absolutely exclusive textual evidence, the “intra-system transmission and migration hypothesis of Wide-Area Huaxia royal authority” and the “scattered convergence and cultural diffusion hypothesis” possess fully equal scholarly status. Both must be subjected to the same set of empirical standards, the same set of probabilistic logic, and the same set of falsification rules—rather than one paradigm naturally enjoying the privilege of default correctness, universal fallback, and exemption from self-justification. The repeatedly invoked “convergent evolution” is merely a fragile justification employed by the mainstream paradigm when it lacks the capacity to explain the convergence of multi-dimensional evidence and seeks to maintain its conclusions; it possesses no exclusive empirical validity and can by no means serve as a scholarly basis for negating the wide-area Xia dynasty royal authority system.
+
+VII. Conclusion: Reshaping the Ancient Geography of Huaxia
+
+From the partial solar eclipse at Gonur Depe in 2006 BCE to the enclosed bronze-casting workshops of the Erlitou palace-city; from the ideal celestial pole of the Gonur Depe palace-city to the Taiyi orientation of the Erlitou palace-city—Gonur Depe and Erlitou are not two separate civilizational points but, with extremely high probability, the dual capitals of the early and late Xia dynasty.
+
+Here we must re-examine the proposition of modern scholars that “the Yellow Emperor may have been a nomadic tribe.” Guo Moruo and Fan Wenlan identified the mobility of ancient primal peoples, “moving about without fixed abode”—this was not groundless speculation. Their limitation lay in the fact that, constrained by the archaeological discoveries of their time and by the projection of the epistemic violence of Western nomenclature, they compressed the stage of the Yellow Emperor’s tribe into a corner of East Asia.
+
+Yet if the perspective is elevated to the dimension of Wide-Area Huaxia, the conclusion becomes evident: in high antiquity, astronomical calendrics and bronze smelting were the civilizational weapons by which Huaxia civilization surpassed all under Heaven. The Huaxia ancestors who mastered these two highest technologies were by no means an isolated tribe confined to the middle reaches of the Yellow River, but a wide-area royal authority system spanning the continental interior, controlling the steppe corridors, and interweaving agriculture and pastoralism—monopolizing the Mandate of Heaven through astronomical observation and time-regulation, and proclaiming martial prowess through bronze and chariots.
+
+This paper does not support patching within the “Central Plains center” framework, nor does it accept the deconstruction of the ancient all-under-Heaven (tianxia) system on the basis of the Westphalian system formed in modern times. In modern academic history, two historically distinct types of deconstruction must be clearly distinguished: Shiratori Kurakichi’s “eradication thesis” was a political manipulation deliberately severing the roots of Huaxia civilization from the outside, driven by the needs of colonial expansion; whereas the Doubting Antiquity current of thought among domestic scholars of the Gushi Bian (Doubting Antiquity) school was a cultural misjudgment and self-limitation produced by the intellectual community under the pressure of Western academic discourse when the nation’s fortunes had fallen to their lowest ebb in modern times. The former was a deliberate eradication of Huaxia’s ancient history; the latter was a methodological disorientation under the limitations of the age. When computational models and ephemeris models are sufficient to independently test textual astronomical phenomena, we should take physical data as primary, combine historical sources, excavated artifacts, ancient genomics, and resource-geochemistry evidence, thoroughly break through this historiographical fog of internal and external entanglement, and reconstruct Huaxia’s own scholarly discourse system. The range of activity of Huaxia civilization is the four quarters of all under Heaven—it has never been a corner of East Asia!
+
+Appendix A  Data Sources, Methods, and Verification
+
+(Round 6 convention-consolidation edition; corresponding repository main@69e0c06, 2026-12-10; updated from the Round 5 verification edition; the present edition only consolidates the declarations of the mathematical conventions in one place and registers the Figure 3 recomputation check, without changing the methods)
+
+This appendix supersedes the 2026-11-22 version of the “Statement of Data Sources and Reproducibility”. All lunar and planetary positions herein are calculated with the JPL DE441 numerical ephemeris (read via pyswisseph 2.10.3.2); the two conventions of the solar chain are given in the following paragraph and in A.1; every run first executes the ephemeris probe, and values are produced only after retflag=3697 (including FLG_JPLEPH) and SELF-CHECK: PASS. This appendix registers only physical quantities, methods, parameters, and verification results; it makes no historiographical judgement.
+
+In this text, “the manuscript main pipeline” denotes the chain of VSOP87D solar theory + DE441 lunar positions + first-order aberration; “the repository pipeline” denotes the chain in which pyswisseph reads the DE441 apparent positions (including light-time and annual aberration). The differences between the two chains are quantified in Section A.6.
+
+A.0  Round 6 Convention Consolidation and Figure 3 Check (2026-12-10)
+
+This round does not change the methods or results of Round 5; it only consolidates, once and in one place, the conventions scattered across the sections, and registers the recomputation check of Figure 3. The declarations below are consistent with the Round 5 text and with Table 1, Table A1, and A.7 of the manuscript; where an individual wording differs, this section prevails.
+
+Time: all computation time scales are TT (difference from TDB < 2 ms, ignored); UT = TT − ΔT. The primary ΔT model is SMH2016 = 47,334.300 s and the comparison model is EM2006 = 46,778.702 s. Every instant written in UT is converted with the primary model; for example, the BC2006 global maximum eclipse TD 00:40:01 → UT 11:31:07.
+
+Coordinates: Gonur Depe (WGS84, altitude 0) 38.2132° N, 62.0370° E; Luoyang 34.69° N, 112.69° E. The rounded expressions “38.2° N, 62.2° E” in the main text and figure captions are a rounding of the same site (deviation smaller than the ±0.5° perturbation amplitude of A.4) and do not denote a different station.
+
+Right ascension: Table 1 of the manuscript uses the apparent right ascension referred to the true equator of date (BC2006 = 184.146°); Table A1 uses the apparent right ascension referred to the J2000 mean equator (237.712°). The two differ by −53.57°, which is the amount of precession over about 4000 years; the Δα values of the two tables cannot be subtracted directly (see A.4).
+
+Magnitude and altitude: “global maximum eclipse” and “local maximum eclipse” are two distinct instants and must not be used interchangeably; altitude is geometric altitude, without refraction; the definition of magnitude is given in A.3.1.
+
+Pipelines: “the manuscript main pipeline” = VSOP87D Sun + DE441 Moon + first-order aberration; “the repository pipeline” = pyswisseph reading DE441 apparent positions. The differences between the two chains are approximately: local maximum time −0.4 to −0.8 min, magnitude ±0.003, altitude ±0.2°. For BC2006 at Gonur Depe, the difference of 0.0015 between the local magnitude 0.9703 (main pipeline) and 0.97176 (this repository) has been attributed to the solar-direction difference of 20.33″ (see A.6.2) and is unrelated to ΔT.
+
+Figure 3: from the same source as Table A2, both obtained by solving the umbra boundary instant by instant with DE441: global maximum eclipse TD 00:40:01 / UT 11:31:07, γ = 0.8446; Gonur Depe local maximum eclipse at 12:23:21.5 UT, magnitude 0.97176, altitude +15.206°, Luoyang altitude −25.074°; at the in-path point 41.5° N, 60.0° E the magnitude is 1.026, totality lasts 77 s, and the altitude is +17.0°. The nearest distance from Gonur Depe to the centerline of the umbra is 230.5 km (12:20:07 UT), and about 210 km to the southern limit of the umbral path; the corresponding wording in the main text has been corrected from “246 km” to “about 230 km south of the centerline” (2026-12-10).
+
+Ephemeris acquisition and path: de441.eph (2,788,676,624 bytes) is not distributed with the manuscript and can be downloaded publicly from JPL NAIF (SPK: de441_part-1.bsp, de441_part-2.bsp; directory naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/). pyswisseph can read the native de441.eph, but EPHE_PATH must be a pure ASCII path — when the path contains Chinese characters, Swiss Ephemeris silently falls back to Moshier (retflag does not include FLG_JPLEPH; measured on the present machine); after reading, a self-check with FLG_JPLEPH is mandatory, together with a comparison against the values of Table A.0-1.
+
+Table A.0-1  Figure 3 Recomputation Check (DE441 read directly, compared with Table A2)
+
+Quantity	This recomputation (DE441 read directly)	Table A2 / main text	Difference
+Global maximum eclipse TD	−2005-10-15 00:40:01.5	00:40:01.2	+0.3 s
+Global maximum eclipse UT	−2005-10-14 11:31:07.5	11:31:07.2	+0.3 s
+γ	0.84457	0.84457	< 1×10⁻⁵
+Gonur Depe local magnitude	0.97173	0.97176	−0.00003
+Gonur Depe altitude	+15.202°	+15.206°	−0.004°
+Luoyang altitude (same instant)	−25.101°	−25.074°	−0.027°
+Gonur Depe local maximum eclipse UT	12:23:22.1	12:23:21.5 (A.6-2)	+0.6 s
+
+Note: the recomputation used the DE441 native file read directly on the present machine (2,788,676,624 bytes) and was solved instant by instant; the differences from Table A2 are all within the precision of the tabulated values and may be regarded as consistent from the same source. The umbra boundary of Figure 3 is obtained by intersecting the Sun–Moon geometric axis with the Earth ellipsoid to give the centerline, and then, along the direction perpendicular to the path, by bisection to find the boundary point of the “totality condition” (difference of the apparent solar and lunar radii); the magnitude, duration, and altitude of an in-path point are all taken at that point’s own maximum.
+
+A.1  General Conventions
+
+Time system: TT is used internally throughout (difference from TDB < 2 ms, ignored); when a UT label is output, UT = TT − ΔT.
+
+Calendar day: astronomical year numbering (no year 0) plus the proleptic Julian calendar; BC 2006 = astronomical year −2005.
+
+ΔT primary model: the long-period tail of Stephenson–Morrison–Hohenkerk (2016), ΔT = −320 + 32.5u², u = (y − 1825)/100; comparison model Espenak–Meeus (2006).
+
+Reference frame: star catalogues and solar/lunar positions are referred to J2000/ICRS; precession is IAU 2006; nutation is used only for the UT↔ITRS orientation.
+
+Sidereal time: GAST is computed with ERFA gst06a (IAU 2006); the Swiss Ephemeris swe_sidtime0 is not used — outside 1850–2050 the latter activates a long-term model and is offset by +88.88 s at BC2006 (Section A.6.3).
+
+Station: WGS84 ellipsoid, altitude taken as 0, geometric altitude (without refraction); azimuth is measured from north, positive towards east.
+
+Ephemeris self-check (hard abort): pyswisseph + DE441 (FLG_JPLEPH); if retflag & FLG_JPLEPH == 0, src/probe_ephemeris.py lines 57–58 execute raise SystemExit and abort; src/a3_zhongkang_eclipse.py lines 126–129 perform the same check and raise RuntimeError, without entering any computation. This guard prevents Swiss Ephemeris from silently falling back to the Moshier analytical ephemeris.
+
+Table A.1-1  Summary of Computation Conventions
+
+Item	Value adopted in this appendix
+Ephemeris	JPL DE441 (de441.eph, 2,788,676,624 bytes; MD5 4e3b9244…; SHA256 47609648…)
+Reading library	pyswisseph 2.10.3.2 (kernel Swiss Ephemeris 2.10.03)
+Time	TT / TDB; UT = TT − ΔT (SMH2016)
+Precession / nutation	IAU 2006 / IAU 2000A (orientation only)
+Sidereal time	ERFA gst06a (IAU 2006)
+Station	WGS84, altitude 0, geometric altitude, without refraction
+Numerical environment	Python 3.11.9; numpy 1.26.4; pyerfa 2.0.1.5; Skyfield 1.55 (A.5 only)
+
+A.2  Twilight Visibility of the Four Mid-Season Culminating Asterisms (BC 2000, Luoyang)
+
+The star catalogue is the Hipparcos main catalogue (ESA 1997) in J2000 coordinates, linearly extrapolated to astronomical year −1999 and then reduced with IAU 2006 precession to the instant of the season concerned. The observation site is Erlitou/Luoyang 34.69° N, 112.69° E, altitude 0. The seasonal instants are the first crossings of the apparent solar ecliptic longitude through 0°/90°/180°/270°; the twilight band is the interval during which the geometric solar altitude rises from −12° to −6°. Visibility is computed with the Schaefer (1990) twilight-sky-brightness and limiting-magnitude model at 1-min sampling.
+
+Two criteria side by side: the narrow criterion is |HA| < 10° (hour angle at mid-twilight); the broad criterion is that at mid-twilight the star is above the horizon and visible to the naked eye (Schaefer 1990 limiting magnitude). This report adopts the broad criterion; the results of both criteria are disclosed.
+
+Table A.2-1  Comparison of the Two Criteria for the Four Mid-Season Culminating Asterisms (BC 2000, Luoyang)
+
+Star (solar term)	Narrow criterion (|HA| < 10°): result	Broad criterion (visible at mid-twilight): result	Adopted
+Vernal equinox (mid-day) — Niao (Bird), α Hya (Alphard)	Met (|HA| = 9.07°)	Met (visible 29.0 min)	Broad criterion adopted (narrow also met)
+Summer solstice (longest day) — Huo (Fire), α Sco (Antares)	Not met (|HA| = 19.30°)	Met (visible 36.0 min)	Broad criterion adopted (narrow not met; see below)
+Autumnal equinox (mid-night) — Xu (Emptiness), β Aqr (Sadalsuud)	Not met (|HA| = 12.95°)	Met (visible 20.0 min)	Broad criterion adopted (narrow not met; see below)
+Winter solstice (shortest day) — Mao (Pleiades), η Tau (Alcyone)	Met (|HA| = 8.67°)	Met (visible 22.0 min)	Broad criterion adopted (narrow also met)
+
+Method note: this report adopts the broad criterion (visibility at mid-twilight). Reason: observing conditions around BC 2000 differ from those of today, and the narrow criterion |HA| < 10° is not a necessary condition for visibility — Huo (Fire) at |HA| = 19.30° still has an altitude of 42.2° and remains visible for 36 min; Xu (Emptiness) at |HA| = 12.95° still has an altitude of 38.9° and remains visible for 20 min. Enforcing |HA| < 10° would require moving the observation instant away from the vicinity of the meridian, which would instead contradict the definition of “mid-twilight”. The full results of the sixteen cases of the narrow criterion are given in Table A.2-2.
+
+Criterion sensitivity (neutral statement): under the narrow criterion only the vernal-equinox Niao (Bird) and the winter-solstice Mao (Pleiades) are met; the summer-solstice Huo (Fire) and the autumn-equinox Xu (Emptiness) are not met. If the narrow criterion were taken as authoritative, “one star visible in each of the four seasons” would hold in only 2/4 cases; this report adopts the broad criterion and discloses this difference here, without using the choice of criterion to embellish the results.
+
+Table A.2-2  Full Results of the Narrow/Broad Criteria for the Sixteen Cases (solar term × four stars)
+
+Solar term	Star	Mid-twilight hour angle (°)	Narrow criterion (|HA| < 10°)	Visible duration (min)	Broad criterion
+Vernal equinox	Niao (Bird)	+9.07	Met	29	Met
+Vernal equinox	Huo (Fire)	-90.58	Not met	0	Not met
+Vernal equinox	Xu (Emptiness)	-167.00	Not met	0	Not met
+Vernal equinox	Mao (Pleiades)	+98.27	Not met	0	Not met
+Summer solstice	Niao (Bird)	+118.95	Not met	0	Not met
+Summer solstice	Huo (Fire)	+19.30	Not met	36	Met
+Summer solstice	Xu (Emptiness)	-57.12	Not met	19	Met
+Summer solstice	Mao (Pleiades)	-151.85	Not met	0	Not met
+Autumnal equinox	Niao (Bird)	-170.98	Not met	0	Not met
+Autumnal equinox	Huo (Fire)	+89.37	Not met	0	Not met
+Autumnal equinox	Xu (Emptiness)	+12.95	Not met	20	Met
+Autumnal equinox	Mao (Pleiades)	-81.78	Not met	12	Met
+Winter solstice	Niao (Bird)	-97.87	Not met	0	Not met
+Winter solstice	Huo (Fire)	+162.48	Not met	0	Not met
+Winter solstice	Xu (Emptiness)	+86.06	Not met	0	Not met
+Winter solstice	Mao (Pleiades)	-8.67	Met	22	Met
+
+Note: data source: data/a2_fourstars_SE.csv. The narrow criterion is judged only by |H| < 10° and does not additionally require visibility; the broad criterion = at mid-twilight the star is above the horizon and visible to the naked eye (duration > 0).
+
+Visibility outside its own season: summer-solstice Xu (Emptiness) 19.0 min, autumn-equinox Mao (Pleiades) 12.0 min; consistent with the manuscript.
+
+A.3  The Zhongkang Solar Eclipse: Candidate Matrix, Grid, and Full-Timeline Comparison
+
+A.3.1  Definitions and Criteria
+
+Global maximum eclipse: the minimum of the distance from the lunar shadow axis to the Earth’s centre, d(t) = |M×S|/|S−M|, with the instant taken in TT; γ = d/R_E, R_E = 6378.1366 km.
+
+Local maximum eclipse: the maximum of the station topocentric magnitude within ±3 h (TT); 2-min grid + golden-section refinement.
+
+Magnitude: 0 outside the path; r_moon / r_sun for total/annular eclipses; (r_sun + r_moon − d) / (2r_sun) for partial eclipses; apparent radius r = asin(R/distance), R_sun = 696000 km, R_moon = 1737.4 km.
+
+Stations: Gonur Depe 38.2132° N, 62.0370° E; Luoyang 34.69° N, 112.69° E; altitude 0.
+
+Table A.3-1  Screening Parameters (common to both grids)
+
+Parameter	Value	Meaning
+Last-month-of-autumn ecliptic-longitude window	178°–212°	Apparent solar ecliptic longitude at new moon (mean equinox of date)
+Upper limit of lunar ecliptic latitude at new moon	1.6°	Necessary condition for a solar eclipse
+Upper limit of γ	1.05	Criterion for a central eclipse
+Lower limit of Gonur magnitude	0.30	Local maximum magnitude
+Lower limit of Gonur altitude	0.0°	Must be above the horizon
+Upper limit of Luoyang altitude	0.0°	Must be below the horizon
+Fang right-ascension tolerance	15°	|Δα| tolerance (near_fang flag)
+Year step	1 astronomical year	Year-by-year scan
+New-moon search step	0.5 d	Bisection refinement after a sign change
+Global maximum-eclipse step	0.01 d	Grid + golden-section search
+Station local-maximum step	2 min	Grid + golden-section search
+
+Prior-window statement: BC 2100 – BC 1900 is a prior chronological constraint (set according to the early Xia chronological framework) and is not inferred backwards from the eclipse. To avoid circular reasoning, an unconstrained full-timeline comparison (astronomical years −2500…−1500) is provided additionally and published simultaneously with exactly the same criteria and parameters; the full-timeline results and their relation to the prior window are given in A.3.4 and Table A.3-4.
+
+A.3.2  Recomputation of the Five Candidate Years
+
+The data source of Table A.3-2 is run_matrix() in src/a3_zhongkang_eclipse.py (this repository’s DE441 pipeline), not the grid CSV; the five rows are re-arranged from the original matrix values and the time columns are aligned column by column; the BC1961 and BC2006 rows have been checked column by column and there is no misalignment.
+
+Table A.3-2  Recomputation of the Five Candidate Years (repository pipeline, DE441)
+
+Candidate	Global maximum eclipse UT	γ	Type	Δα (°)	Gonur local magnitude	Gonur altitude (°)	Luoyang altitude (°)
+BC2043	−2042-10-03 02:01:59.6	0.18268	Total	−13.345	0.66459	−13.791	+27.487
+BC2019	−2018-12-06 02:46:59.4	0.45095	Annular	+56.346	0.61112	−21.007	+18.093
+BC1970	−1969-11-05 05:22:14.7	0.84679	Total	+21.465	0.32238	+18.973	+42.144
+BC1961	−1960-10-26 03:59:57.8	0.52882	Total	+11.096	0.35144	+2.167	+44.312
+BC2006	−2005-10-14 11:31:07.2	0.84457	Total	−2.001	0.97176	+15.206	−25.074
+
+Note: compared with the manuscript main pipeline: the local-maximum time differs by about −0.4 to −0.8 min, the magnitude by about ±0.003, and the altitude by about ±0.2°; quantities independent of ΔT (γ, Δα, solar J2000 apparent right ascension) agree. The differences arise from the solar chain (VSOP87D geometry + first-order aberration vs DE441 + SE apparent positions), not from ΔT; Section A.6.2 gives the quantitative attribution of the 0.0015 magnitude difference.
+
+A.3.3  In-Window Grid (BC 2100–1900, 27 entries)
+
+Table A.3-3  In-Window Candidates with Row-by-Row Exclusion Reasons (27 entries)
+
+Astronomical year	Δα (°)	γ	Magnitude	Altitude (°)	Luoyang altitude (°)	Exclusion reason	Row-by-row detail	Data row
+-2090	+8.879	0.4341	0.645	-51.7	-57.6	below_horizon	Gonur true altitude -51.7° (below the horizon)	2
+-2089	-3.259	0.2482	0.000	-8.4	-46.5	below_horizon	Gonur true altitude -8.4° (below the horizon); local magnitude 0 (no eclipse)	3
+-2072	+20.700	0.4394	0.477	-20.1	+21.4	below_horizon	Gonur true altitude -20.1° (below the horizon)	4
+-2071	+8.251	0.2411	0.275	-25.0	+12.1	below_horizon	Gonur true altitude -25.0° (below the horizon)	5
+-2070	-3.625	0.9155	0.000	+17.0	+51.2	no_eclipse	Gonur local magnitude 0 (no eclipse)	6
+-2053	+20.074	0.2376	0.000	+40.7	+32.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	7
+-2052	+7.901	0.9101	0.000	+18.0	-21.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	8
+-2043	-2.224	0.5174	0.000	+44.4	+11.3	no_eclipse	Gonur local magnitude 0 (no eclipse)	9
+-2034	+19.731	0.9066	0.000	-59.4	-27.6	below_horizon	Gonur true altitude -59.4° (below the horizon); local magnitude 0 (no eclipse)	10
+-2025	+9.345	0.5176	0.000	-51.0	-52.3	below_horizon	Gonur true altitude -51.0° (below the horizon); local magnitude 0 (no eclipse)	11
+-2024	-2.165	0.1761	0.000	+50.1	+29.0	no_eclipse	Gonur local magnitude 0 (no eclipse)	12
+-2007	+21.215	0.5146	0.000	+7.4	+40.7	no_eclipse	Gonur local magnitude 0 (no eclipse)	13
+-2006	+9.424	0.1747	0.384	-57.9	-46.0	below_horizon	Gonur true altitude -57.9° (below the horizon)	14
+-2005	-2.001	0.8446	0.972	+15.2	-25.1	accepted	Passed: last month of autumn; Passed: solar eclipse; Passed: Gonur visible; Passed: Luoyang below horizon	15
+-1988	+21.299	0.1749	0.518	+11.1	+44.9	below_horizon	Luoyang altitude +44.9° (not below the horizon)	16
+-1987	+9.581	0.8441	0.341	-57.9	-41.9	below_horizon	Gonur true altitude -57.9° (below the horizon)	17
+-1978	-0.528	0.5254	0.878	-52.5	-50.1	below_horizon	Gonur true altitude -52.5° (below the horizon)	18
+-1969	+21.465	0.8468	0.322	+19.0	+42.1	below_horizon	Luoyang altitude +42.1° (not below the horizon)	19
+-1960	+11.096	0.5288	0.351	+2.2	+44.3	below_horizon	Luoyang altitude +44.3° (not below the horizon)	20
+-1959	-0.610	0.1670	0.000	+26.4	-12.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	21
+-1942	+22.997	0.5301	0.328	-6.2	-44.0	below_horizon	Gonur true altitude -6.2° (below the horizon)	22
+-1941	+10.987	0.1632	0.210	-49.1	-20.9	below_horizon	Gonur true altitude -49.1° (below the horizon)	23
+-1940	-1.057	0.8799	0.000	-39.8	-2.0	below_horizon	Gonur true altitude -39.8° (below the horizon); local magnitude 0 (no eclipse)	24
+-1923	+22.875	0.1632	0.000	+20.8	+44.0	no_eclipse	Gonur local magnitude 0 (no eclipse)	25
+-1922	+10.522	0.8746	0.000	+41.4	+38.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	26
+-1913	+0.192	0.6746	0.000	-12.6	+27.6	below_horizon	Gonur true altitude -12.6° (below the horizon); local magnitude 0 (no eclipse)	27
+-1904	+22.374	0.8711	0.000	-17.2	-56.5	below_horizon	Gonur true altitude -17.2° (below the horizon); local magnitude 0 (no eclipse)	28
+
+Note: Data row N (see grid.csv) is the physical line number in data/zhongkang_grid.csv (the header is line 1). The values are generated directly from the CSV and have been checked: the site name is uniformly Gonur; the negative signs of years and altitudes are preserved (e.g. for the −2090 row, Gonur altitude −51.7°); there is no sign misalignment.
+
+A.3.4  Unconstrained Full-Timeline Comparison (astronomical years −2500…−1500, 147 entries)
+
+This section is the unconstrained comparison for the prior window described in A.3.1: the criteria and parameters are exactly the same; only the chronological prior is removed. In Table A.3-4 the astronomical year -2463 is likewise accepted; once the chronological prior is removed, it passes all criteria as well (see the note below).
+
+The full timeline is taken as −2500…−1500, covering the main disputed interval of Xia–Shang–Zhou chronology; for earlier intervals the accuracy of the ephemeris and of ΔT degrades, so no extrapolation is made.
+
+Table A.3-4  Full-Timeline Candidates with Row-by-Row Exclusion Reasons (147 entries)
+
+Astronomical year	Δα (°)	γ	Magnitude	Altitude (°)	Luoyang altitude (°)	Exclusion reason	Row-by-row detail	Data row
+-2499	+3.419	0.6343	0.799	-42.1	-56.2	below_horizon	Gonur true altitude -42.1° (below the horizon)	2
+-2490	+25.653	0.7985	0.308	+11.1	+45.9	below_horizon	Luoyang altitude +45.9° (not below the horizon)	3
+-2481	+15.159	0.6365	0.136	-20.5	+22.0	below_horizon	Gonur true altitude -20.5° (below the horizon)	4
+-2480	+3.067	0.0523	0.408	+33.1	+52.0	below_horizon	Luoyang altitude +52.0° (not below the horizon)	5
+-2463	+27.116	0.6373	0.530	+23.4	-20.5	accepted	Passed: last month of autumn; Passed: solar eclipse; Passed: Gonur visible; Passed: Luoyang below horizon	6
+-2462	+14.768	0.0481	0.000	+19.7	-19.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	7
+-2461	+2.448	0.7291	0.000	+32.8	-5.5	no_eclipse	Gonur local magnitude 0 (no eclipse)	8
+-2444	+26.709	0.0466	0.470	-50.1	-21.0	below_horizon	Gonur true altitude -50.1° (below the horizon)	9
+-2443	+14.134	0.7235	0.000	-55.4	-44.0	below_horizon	Gonur true altitude -55.4° (below the horizon); local magnitude 0 (no eclipse)	10
+-2434	+3.720	0.8182	0.000	+1.7	-38.3	no_eclipse	Gonur local magnitude 0 (no eclipse)	11
+-2425	+26.056	0.7198	0.000	+9.8	+42.2	no_eclipse	Gonur local magnitude 0 (no eclipse)	12
+-2416	+15.439	0.8197	0.000	-47.8	-11.0	below_horizon	Gonur true altitude -47.8° (below the horizon); local magnitude 0 (no eclipse)	13
+-2415	+3.331	0.0994	0.159	+16.7	+40.7	mag_below_threshold	Gonur magnitude 0.159 < 0.30	14
+-2398	+27.387	0.8186	0.000	+35.9	+39.0	no_eclipse	Gonur local magnitude 0 (no eclipse)	15
+-2397	+15.070	0.0982	0.000	+30.0	-6.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	16
+-2396	+3.306	0.5857	0.581	-22.9	+16.6	below_horizon	Gonur true altitude -22.9° (below the horizon)	17
+-2379	+27.018	0.0968	0.172	-53.7	-26.2	below_horizon	Gonur true altitude -53.7° (below the horizon)	18
+-2378	+15.049	0.5848	0.583	+27.4	-16.1	accepted	Passed: last month of autumn; Passed: solar eclipse; Passed: Gonur visible; Passed: Luoyang below horizon	19
+-2369	+4.806	0.7776	0.870	+44.9	+3.3	below_horizon	Luoyang altitude +3.3° (not below the horizon)	20
+-2360	+27.022	0.5858	0.791	-61.5	-53.1	below_horizon	Gonur true altitude -61.5° (below the horizon)	21
+-2351	+16.596	0.7765	0.681	-52.7	-58.5	below_horizon	Gonur true altitude -52.7° (below the horizon)	22
+-2350	+4.972	0.1133	0.000	+47.7	+38.2	no_eclipse	Gonur local magnitude 0 (no eclipse)	23
+-2333	+28.584	0.7751	0.000	-23.3	+35.2	below_horizon	Gonur true altitude -23.3° (below the horizon); local magnitude 0 (no eclipse)	24
+-2332	+16.755	0.1143	0.209	-56.5	-54.4	below_horizon	Gonur true altitude -56.5° (below the horizon)	25
+-2331	+4.988	0.5902	0.000	+28.7	+52.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	26
+-2314	+28.752	0.1129	0.846	-1.9	+37.8	below_horizon	Gonur true altitude -1.9° (below the horizon)	27
+-2313	+16.766	0.5917	0.000	+2.6	-37.8	no_eclipse	Gonur local magnitude 0 (no eclipse)	28
+-2304	+6.401	0.8581	0.000	+37.2	+1.5	no_eclipse	Gonur local magnitude 0 (no eclipse)	29
+-2295	+28.739	0.5943	0.000	-51.2	-12.9	below_horizon	Gonur true altitude -51.2° (below the horizon); local magnitude 0 (no eclipse)	30
+-2286	+18.199	0.8604	0.000	-56.2	-48.5	below_horizon	Gonur true altitude -56.2° (below the horizon); local magnitude 0 (no eclipse)	31
+-2285	+5.964	0.1889	0.024	-33.2	+0.1	below_horizon	Gonur true altitude -33.2° (below the horizon)	32
+-2268	+30.184	0.8612	0.000	+9.4	+40.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	33
+-2267	+17.737	0.1919	0.000	+35.8	+43.7	no_eclipse	Gonur local magnitude 0 (no eclipse)	34
+-2266	+5.339	0.4847	0.825	+46.4	+19.9	below_horizon	Luoyang altitude +19.9° (not below the horizon)	35
+-2257	-4.836	1.0419	0.000	-25.7	+13.9	below_horizon	Gonur true altitude -25.7° (below the horizon); local magnitude 0 (no eclipse)	36
+-2249	+29.694	0.1938	0.000	-8.9	-67.0	below_horizon	Gonur true altitude -8.9° (below the horizon); local magnitude 0 (no eclipse)	37
+-2248	+17.088	0.4804	0.613	-37.7	-61.5	below_horizon	Gonur true altitude -37.7° (below the horizon)	38
+-2239	+6.632	1.0457	0.652	+26.8	-15.8	accepted	Passed: last month of autumn; Passed: solar eclipse; Passed: Gonur visible; Passed: Luoyang below horizon	39
+-2238	-5.158	0.3096	0.073	-32.3	-54.0	below_horizon	Gonur true altitude -32.3° (below the horizon)	40
+-2230	+29.052	0.4793	0.697	-42.2	-8.5	below_horizon	Gonur true altitude -42.2° (below the horizon)	41
+-2221	+18.426	1.0461	0.097	-57.2	-63.1	below_horizon	Gonur true altitude -57.2° (below the horizon)	42
+-2220	+6.324	0.3111	0.780	-30.2	+7.0	below_horizon	Gonur true altitude -30.2° (below the horizon)	43
+-2219	-5.138	0.3831	0.000	+35.2	-3.0	no_eclipse	Gonur local magnitude 0 (no eclipse)	44
+-2203	+30.396	1.0451	0.000	-23.5	+16.5	below_horizon	Gonur true altitude -23.5° (below the horizon); local magnitude 0 (no eclipse)	45
+-2202	+18.126	0.3108	0.131	+38.5	+36.3	mag_below_threshold	Gonur magnitude 0.131 < 0.30	46
+-2201	+6.348	0.3790	0.000	-55.6	-19.5	below_horizon	Gonur true altitude -55.6° (below the horizon); local magnitude 0 (no eclipse)	47
+-2200	-4.985	1.0401	0.000	+28.5	-10.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	48
+-2192	-3.666	0.9721	0.000	-49.1	-42.8	below_horizon	Gonur true altitude -49.1° (below the horizon); local magnitude 0 (no eclipse)	49
+-2184	+30.114	0.3088	0.627	-59.2	-61.9	below_horizon	Gonur true altitude -59.2° (below the horizon)	50
+-2183	+18.170	0.3783	0.000	+26.0	+46.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	51
+-2182	+6.512	1.0381	0.000	-55.2	-28.2	below_horizon	Gonur true altitude -55.2° (below the horizon); local magnitude 0 (no eclipse)	52
+-2174	+7.875	0.9730	0.000	+19.0	+49.4	no_eclipse	Gonur local magnitude 0 (no eclipse)	53
+-2173	-3.508	0.3161	0.000	-51.3	-37.7	below_horizon	Gonur true altitude -51.3° (below the horizon); local magnitude 0 (no eclipse)	54
+-2164	+18.331	1.0392	0.000	+31.7	+45.1	no_eclipse	Gonur local magnitude 0 (no eclipse)	55
+-2156	+19.727	0.9718	0.000	+6.6	-33.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	56
+-2155	+8.026	0.3189	0.000	+23.6	+50.3	no_eclipse	Gonur local magnitude 0 (no eclipse)	57
+-2154	-3.532	0.3831	0.521	-49.7	-50.0	below_horizon	Gonur true altitude -49.7° (below the horizon)	58
+-2137	+19.879	0.3184	0.000	+2.5	-37.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	59
+-2136	+7.990	0.3819	0.906	-5.4	+38.9	below_horizon	Gonur true altitude -5.4° (below the horizon)	60
+-2118	+19.818	0.3831	0.203	+3.5	-35.5	mag_below_threshold	Gonur magnitude 0.203 < 0.30	61
+-2108	-2.655	0.4272	0.363	+38.6	-8.4	accepted	Passed: last month of autumn; Passed: solar eclipse; Passed: Gonur visible; Passed: Luoyang below horizon	62
+-2090	+8.879	0.4341	0.645	-51.7	-57.6	below_horizon	Gonur true altitude -51.7° (below the horizon)	63
+-2089	-3.259	0.2482	0.000	-8.4	-46.5	below_horizon	Gonur true altitude -8.4° (below the horizon); local magnitude 0 (no eclipse)	64
+-2072	+20.700	0.4394	0.477	-20.1	+21.4	below_horizon	Gonur true altitude -20.1° (below the horizon)	65
+-2071	+8.251	0.2411	0.275	-25.0	+12.1	below_horizon	Gonur true altitude -25.0° (below the horizon)	66
+-2070	-3.625	0.9155	0.000	+17.0	+51.2	no_eclipse	Gonur local magnitude 0 (no eclipse)	67
+-2053	+20.074	0.2376	0.000	+40.7	+32.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	68
+-2052	+7.901	0.9101	0.000	+18.0	-21.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	69
+-2043	-2.224	0.5174	0.000	+44.4	+11.3	no_eclipse	Gonur local magnitude 0 (no eclipse)	70
+-2034	+19.731	0.9066	0.000	-59.4	-27.6	below_horizon	Gonur true altitude -59.4° (below the horizon); local magnitude 0 (no eclipse)	71
+-2025	+9.345	0.5176	0.000	-51.0	-52.3	below_horizon	Gonur true altitude -51.0° (below the horizon); local magnitude 0 (no eclipse)	72
+-2024	-2.165	0.1761	0.000	+50.1	+29.0	no_eclipse	Gonur local magnitude 0 (no eclipse)	73
+-2007	+21.215	0.5146	0.000	+7.4	+40.7	no_eclipse	Gonur local magnitude 0 (no eclipse)	74
+-2006	+9.424	0.1747	0.384	-57.9	-46.0	below_horizon	Gonur true altitude -57.9° (below the horizon)	75
+-2005	-2.001	0.8446	0.972	+15.2	-25.1	accepted	Passed: last month of autumn; Passed: solar eclipse; Passed: Gonur visible; Passed: Luoyang below horizon	76
+-1988	+21.299	0.1749	0.518	+11.1	+44.9	below_horizon	Luoyang altitude +44.9° (not below the horizon)	77
+-1987	+9.581	0.8441	0.341	-57.9	-41.9	below_horizon	Gonur true altitude -57.9° (below the horizon)	78
+-1978	-0.528	0.5254	0.878	-52.5	-50.1	below_horizon	Gonur true altitude -52.5° (below the horizon)	79
+-1969	+21.465	0.8468	0.322	+19.0	+42.1	below_horizon	Luoyang altitude +42.1° (not below the horizon)	80
+-1960	+11.096	0.5288	0.351	+2.2	+44.3	below_horizon	Luoyang altitude +44.3° (not below the horizon)	81
+-1959	-0.610	0.1670	0.000	+26.4	-12.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	82
+-1942	+22.997	0.5301	0.328	-6.2	-44.0	below_horizon	Gonur true altitude -6.2° (below the horizon)	83
+-1941	+10.987	0.1632	0.210	-49.1	-20.9	below_horizon	Gonur true altitude -49.1° (below the horizon)	84
+-1940	-1.057	0.8799	0.000	-39.8	-2.0	below_horizon	Gonur true altitude -39.8° (below the horizon); local magnitude 0 (no eclipse)	85
+-1923	+22.875	0.1632	0.000	+20.8	+44.0	no_eclipse	Gonur local magnitude 0 (no eclipse)	86
+-1922	+10.522	0.8746	0.000	+41.4	+38.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	87
+-1913	+0.192	0.6746	0.000	-12.6	+27.6	below_horizon	Gonur true altitude -12.6° (below the horizon); local magnitude 0 (no eclipse)	88
+-1904	+22.374	0.8711	0.000	-17.2	-56.5	below_horizon	Gonur true altitude -17.2° (below the horizon); local magnitude 0 (no eclipse)	89
+-1895	+11.804	0.6801	0.000	+41.3	+12.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	90
+-1894	-0.398	0.0079	0.000	+47.0	+19.3	no_eclipse	Gonur local magnitude 0 (no eclipse)	91
+-1877	+23.677	0.6836	0.000	-45.5	-65.1	below_horizon	Gonur true altitude -45.5° (below the horizon); local magnitude 0 (no eclipse)	92
+-1876	+11.208	0.0045	0.147	-59.3	-47.2	below_horizon	Gonur true altitude -59.3° (below the horizon)	93
+-1875	-0.682	0.6924	0.360	-16.3	+26.4	below_horizon	Gonur true altitude -16.3° (below the horizon)	94
+-1866	-10.537	0.7163	0.205	-35.0	-15.7	below_horizon	Gonur true altitude -35.0° (below the horizon)	95
+-1858	+23.076	0.0025	0.281	+0.2	+26.0	mag_below_threshold	Gonur magnitude 0.281 < 0.30	96
+-1857	+10.926	0.6884	0.734	+18.8	-23.1	accepted	Passed: last month of autumn; Passed: solar eclipse; Passed: Gonur visible; Passed: Luoyang below horizon	97
+-1848	+0.746	0.7199	0.867	+47.0	+8.6	below_horizon	Luoyang altitude +8.6° (not below the horizon)	98
+-1847	-10.443	0.0224	0.451	-39.7	-10.0	below_horizon	Gonur true altitude -39.7° (below the horizon)	99
+-1839	+22.821	0.6878	0.548	-63.2	-51.8	below_horizon	Gonur true altitude -63.2° (below the horizon)	100
+-1830	+12.406	0.7196	0.842	-49.6	-62.4	below_horizon	Gonur true altitude -49.6° (below the horizon)	101
+-1829	+0.851	0.0284	0.043	+47.2	+49.8	mag_below_threshold	Gonur magnitude 0.043 < 0.30	102
+-1828	-10.293	0.6512	0.000	-49.1	-20.1	below_horizon	Gonur true altitude -49.1° (below the horizon); local magnitude 0 (no eclipse)	103
+-1812	+24.325	0.7175	0.000	-34.2	+23.6	below_horizon	Gonur true altitude -34.2° (below the horizon); local magnitude 0 (no eclipse)	104
+-1811	+12.516	0.0312	0.000	-9.9	-63.2	below_horizon	Gonur true altitude -9.9° (below the horizon); local magnitude 0 (no eclipse)	105
+-1810	+0.996	0.6462	0.000	+37.7	+48.0	no_eclipse	Gonur local magnitude 0 (no eclipse)	106
+-1801	-8.873	0.7329	0.000	+26.8	+54.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	107
+-1792	+12.668	0.6457	0.000	-13.2	-52.6	below_horizon	Gonur true altitude -13.2° (below the horizon); local magnitude 0 (no eclipse)	108
+-1783	+2.474	0.7386	0.000	+7.3	-33.1	no_eclipse	Gonur local magnitude 0 (no eclipse)	109
+-1782	-9.005	0.0523	0.229	-26.0	+10.0	below_horizon	Gonur true altitude -26.0° (below the horizon)	110
+-1765	+14.174	0.7415	0.000	-50.9	-13.6	below_horizon	Gonur true altitude -50.9° (below the horizon); local magnitude 0 (no eclipse)	111
+-1764	+2.314	0.0584	0.000	+43.1	+41.2	no_eclipse	Gonur local magnitude 0 (no eclipse)	112
+-1763	-9.487	0.6470	0.698	+21.9	-20.2	accepted	Passed: last month of autumn; Passed: solar eclipse; Passed: Gonur visible; Passed: Luoyang below horizon	113
+-1746	+13.994	0.0611	0.000	-18.2	-61.7	below_horizon	Gonur true altitude -18.2° (below the horizon); local magnitude 0 (no eclipse)	114
+-1745	+1.807	0.6387	0.838	-54.8	-52.3	below_horizon	Gonur true altitude -54.8° (below the horizon)	115
+-1736	-8.273	0.9117	0.904	-4.1	-39.4	below_horizon	Gonur true altitude -4.1° (below the horizon)	116
+-1727	+13.455	0.6333	0.479	-10.7	+33.2	below_horizon	Gonur true altitude -10.7° (below the horizon)	117
+-1718	+3.061	0.9209	0.089	-55.7	-49.1	below_horizon	Gonur true altitude -55.7° (below the horizon)	118
+-1717	-8.819	0.2190	0.633	-49.3	-27.7	below_horizon	Gonur true altitude -49.3° (below the horizon)	119
+-1700	+14.748	0.9267	0.000	+3.2	+43.5	no_eclipse	Gonur local magnitude 0 (no eclipse)	120
+-1699	+2.509	0.2258	0.861	+27.2	+45.4	below_horizon	Luoyang altitude +45.4° (not below the horizon)	121
+-1698	-9.039	0.4796	0.000	+33.7	-4.5	no_eclipse	Gonur local magnitude 0 (no eclipse)	122
+-1681	+14.189	0.2295	0.000	+18.9	-56.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	123
+-1680	+2.290	0.4723	0.000	-56.7	-38.7	below_horizon	Gonur true altitude -56.7° (below the horizon); local magnitude 0 (no eclipse)	124
+-1671	-7.626	0.9155	0.000	-43.2	-52.3	below_horizon	Gonur true altitude -43.2° (below the horizon); local magnitude 0 (no eclipse)	125
+-1662	+13.991	0.4698	0.000	+21.1	+45.7	no_eclipse	Gonur local magnitude 0 (no eclipse)	126
+-1653	+3.758	0.9172	0.000	+4.6	+41.2	no_eclipse	Gonur local magnitude 0 (no eclipse)	127
+-1652	-7.501	0.2282	0.000	-42.5	-53.1	below_horizon	Gonur true altitude -42.5° (below the horizon); local magnitude 0 (no eclipse)	128
+-1635	+15.498	0.9154	0.000	+20.3	-17.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	129
+-1634	+3.888	0.2331	0.000	+4.7	+41.2	no_eclipse	Gonur local magnitude 0 (no eclipse)	130
+-1633	-7.377	0.4481	0.831	-53.3	-37.9	below_horizon	Gonur true altitude -53.3° (below the horizon)	131
+-1616	+15.637	0.2339	0.000	+18.9	-19.3	no_eclipse	Gonur local magnitude 0 (no eclipse)	132
+-1615	+4.019	0.4454	0.966	+19.9	+47.3	below_horizon	Luoyang altitude +47.3° (not below the horizon)	133
+-1606	-5.952	0.9501	0.000	-15.1	+25.2	below_horizon	Gonur true altitude -15.1° (below the horizon); local magnitude 0 (no eclipse)	134
+-1597	+15.755	0.4453	0.474	-23.3	-55.7	below_horizon	Gonur true altitude -23.3° (below the horizon)	135
+-1588	+5.490	0.9572	0.929	+5.1	-34.0	accepted	Passed: last month of autumn; Passed: solar eclipse; Passed: Gonur visible; Passed: Luoyang below horizon	136
+-1587	-6.161	0.2846	0.534	-54.1	-45.6	below_horizon	Gonur true altitude -54.1° (below the horizon)	137
+-1570	+17.255	0.9620	0.000	-54.4	-57.4	below_horizon	Gonur true altitude -54.4° (below the horizon); local magnitude 0 (no eclipse)	138
+-1569	+5.253	0.2922	0.761	+1.5	+43.6	below_horizon	Luoyang altitude +43.6° (not below the horizon)	139
+-1568	-6.697	0.4001	0.020	+7.8	+36.0	mag_below_threshold	Gonur magnitude 0.020 < 0.30	140
+-1551	+16.994	0.2973	0.000	+35.1	-40.9	no_eclipse	Gonur local magnitude 0 (no eclipse)	141
+-1550	+4.681	0.3899	0.000	+38.0	+5.4	no_eclipse	Gonur local magnitude 0 (no eclipse)	142
+-1532	+16.409	0.3842	0.000	-51.5	-43.3	below_horizon	Gonur true altitude -51.5° (below the horizon); local magnitude 0 (no eclipse)	143
+-1531	+4.109	1.0482	0.000	-48.6	-55.9	below_horizon	Gonur true altitude -48.6° (below the horizon); local magnitude 0 (no eclipse)	144
+-1522	-5.975	0.4481	0.000	+0.4	-39.6	no_eclipse	Gonur local magnitude 0 (no eclipse)	145
+-1513	+15.825	1.0413	0.000	-2.7	+34.1	below_horizon	Gonur true altitude -2.7° (below the horizon); local magnitude 0 (no eclipse)	146
+-1504	+5.448	0.4519	0.000	-47.0	-9.3	below_horizon	Gonur true altitude -47.0° (below the horizon); local magnitude 0 (no eclipse)	147
+-1503	-6.132	0.2625	0.058	+34.2	-11.2	mag_below_threshold	Gonur magnitude 0.058 < 0.30	148
+
+Note: with the chronological prior removed, -2463 also passes the physical and station conditions (for the Fang tolerance, see the convention clarification in the next paragraph). The “uniqueness” claim of this paper is bounded by the early Xia chronological framework, which is an independent archaeological prior and is not inferred backwards from this eclipse.
+
+Convention clarification: by the accepted definition of this table, -2463 satisfies the physical and station conditions; if the Fang tolerance |Δα| ≤ 15° is applied in addition, -2463 does not satisfy it (Δα = +27.1°). Under that tolerance, the entries outside the window that pass all criteria are -2108, -2239, -1857, -1763, and -1588 (all accepted and near_fang=True); all of them fall outside BC2100–1900 and therefore do not enter the candidate set of this paper.
+
+Conclusion after bounding: Among the 147 full-timeline candidates, 8 pass the physical and station conditions; after additionally applying the Fang tolerance and the early Xia chronological framework (BC2100–1900), 27 fall within that window, of which only -2005 passes all criteria.
+
+Note: the exclusion-reason values are bounded as follows: no_eclipse (no eclipse) / below_horizon (below the horizon, including Luoyang not below the horizon) / mag_below_threshold (magnitude below 0.30) / season_mismatch (not the last month of autumn; this table is pre-screened by the last month of autumn, hence 0 entries) / accepted (physical and station conditions passed). accepted indicates physical conditions only; the final candidate must additionally be near_fang and fall inside the prior window. Data row N (see grid_full.csv) in the table is the physical line number in data/zhongkang_grid_full.csv (the header is line 1); the site name is uniformly Gonur; the minus signs of years (e.g. −1941) and of altitudes (e.g. −51.7° in the −2090 row) are preserved.
+
+A.4  Ecliptic-Longitude / Right-Ascension Conventions (184.2° and 237.703°)
+
+The five quantities at the same instant of the BC2006-10-14 global maximum eclipse (TT JD 989018.528193) are as follows.
+
+Table A.4-1  Coordinate-Convention Diagnostics (same TT instant)
+
+Quantity	Value
+lon_tropical_ofdate (apparent solar ecliptic longitude, mean equinox of date)	184.5338°
+lon_j2000 (apparent solar ecliptic longitude, J2000 ecliptic)	239.9933°
+ra_ofdate (apparent solar right ascension, true equator of date, including nutation)	184.1458°
+ra_j2000 (apparent solar right ascension, J2000 mean equator)	237.7120°
+ΔT (SMH2016 / EM2006)	47334.300 / 46778.702 s
+
+Conclusion: the 184.2° of Table 1 corresponds to ra_ofdate (184.146° in this program, difference +0.054°); the 237.703° of Table A1 corresponds to ra_j2000 (237.712° in this program, difference −0.009°). The two differ by −53.57°, which is the amount of precession over about 4000 years at BC2006, not a computational error. The apparent solar ecliptic longitude 184.534° differs from 184.2° by only 0.39°, but it is not the same quantity and the two must not be used interchangeably.
+
+Suggested column headings: Table 1 uses “apparent solar right ascension (BC2006, of-date, true equator of date, including precession)”; Table A1 uses “apparent solar right ascension (J2000 mean equator)”. Conversion: α_ofdate ≈ α_J2000 − 53.57° (approximation for this epoch only).
+
+A.5  Consistency Check of the Geometric Transformations
+
+The position data in this section derive from a single ephemeris (DE441 via pyswisseph); an independent ephemeris-level comparison remains to be added. Skyfield is responsible only for light-time, topocentric and horizontal coordinates, and the eclipse-magnitude geometry; it does not provide a second ephemeris.
+
+The NASA Five Millennium Canon (Espenak & Meeus 2006) covers astronomical years −1999 to +3000; all five candidates of this paper (−2042…−2005) are earlier than that lower bound, so no catalogue entry could be copied.
+
+The third column uses the DE441 long-baseline catalogue of Kumar (2026): Anish Kumar, A Validated 30,000-Year Solar Eclipse Catalog: Foundations for Statistical Eclipse Identification In Archaeoastronomy, Zenodo Dataset v1, 2026-03-17, DOI 10.5281/zenodo.19066334 (companion preprint DOI 10.5281/zenodo.19318999; accessed 2026-12-06). Catalogue entry Cat# 25783: −2005 OCT 15, TD 00:40:01, ΔT = 46778 s, γ = +0.8446, Mag = 1.0297. The catalogue is a preprint/dataset that has not been peer-reviewed; as it derives from the same DE441, the agreement verifies only the numerical pipeline, not the ephemeris itself.
+
+Table A.5-1  Geometric Consistency of the BC 2006-10-14 Eclipse
+
+Source	Global maximum eclipse TD (TT)	UT label	γ	Gonur local magnitude	Gonur altitude (°)	Luoyang altitude (°)
+This repository (swisseph + DE441)	−2005-10-15 00:40:01.2	−2005-10-14 11:31:07.2	0.84457	0.97176	+15.206	−25.074
+Skyfield (DE441)	−2005-10-15 00:40:01.5	−2005-10-14 11:31:07.2	0.844567	0.971660	+15.236	−25.052
+NASA Five Millennium Canon	No entry (lower bound −1999)	—	—	—	—	—
+Kumar 2026 (Cat# 25783)	−2005-10-15 00:40:01	—	0.8446	1.0297*	—	—
+
+Table A.5-2  Differences (this repository as reference)
+
+Comparison	Maximum-eclipse time difference	γ difference	Gonur magnitude difference	Gonur altitude difference
+Skyfield − this repository	+0.30 s	+0.000001	−0.000098	+0.030°
+Kumar − this repository	−0.20 s (TD)	+0.0000	Different conventions; no direct subtraction	—
+
+Note: * Kumar’s Mag is the magnitude at maximum eclipse, which is not directly comparable with the Gonur local magnitude of this table. SE-bridge mode: DE441 positions are sampled via pyswisseph and the geometry is completed by Skyfield; when a DE441 BSP is supplied, the script can follow the full BSP path. The coverage of de421/de440s is about 1899–2053 and 1849–2150 respectively, neither of which includes BC2005; the full de406/de441 BSP is not available on the present machine, so no independent ephemeris-level verification can be performed in this section.
+
+A.6  Three Round-5 Verifications
+
+A.6.1  final_candidate Count (C-1)
+
+Table A.6-1  Distribution of Exclusion Reasons for the 147 Full-Timeline Entries
+
+Metric	Count
+Total full-timeline candidates	147
+final_candidate=True	1
+exclusion_reason=accepted	8
+exclusion_reason=no_eclipse	46
+exclusion_reason=below_horizon	86
+exclusion_reason=mag_below_threshold	7
+exclusion_reason=season_mismatch	0
+
+Among the 147 full-timeline candidates, 8 pass the physical and station conditions; after additionally applying the Fang tolerance and the early Xia chronological framework (BC2100–1900), 27 fall within that window, of which only -2005 passes all criteria. Its Δα = −2.001°, Gonur local magnitude 0.97176, Gonur altitude +15.206°, Luoyang altitude −25.074°. The Luoyang altitude given here is the altitude at Luoyang at the instant of the Gonur Depe local maximum (12:23:21.5 UT); at Luoyang’s own local maximum (12:23:43.6 UT), the altitude is −25.169°, i.e. the −25.2° of Table 1 in the main text. With that framework removed, -2463 also passes the physical and station conditions (see A.3.4).
+
+A.6.2  ΔT Sensitivity (C-2)
+
+Table A.6-2  Three Sets of Results with Only ΔT Changed (Gonur local maximum eclipse)
+
+Group	ΔT (s)	Gonur maximum-eclipse UT	Gonur magnitude	Gonur altitude (°)	Luoyang altitude (°)	Time difference (s)	Magnitude difference
+A	47334.300	−2005-10-14 12:23:21.5	0.97176	+15.206	−25.074	0	0
+B	46778.702	−2005-10-14 12:24:34.5	0.97671	+13.204	−26.616	+73.1	+0.00495
+C	47334.2996	−2005-10-14 12:23:21.5	0.97176	+15.206	−25.074	0	0
+
+Group C is the ΔT actually used by the manuscript main pipeline (dt_s = 47334.299625 s in a3_release/output/a3_results.csv); it differs from Group A by only 0.0004 s, hence the identical results. None of the three groups can reproduce the 0.9703 of the manuscript.
+
+Table A.6-3  Attribution of 0.9703 (same station centre, same lunar apparent vector, solar convention changed only)
+
+Instant	Solar convention	Gonur magnitude	Difference from the manuscript value 0.970288
+Group A local maximum eclipse TT 989018.564071	SE apparent Sun	0.971735	+0.00145
+Group A local maximum eclipse TT 989018.564071	VSOP87D Sun	0.969036	−0.00125
+Manuscript local maximum eclipse TT 989018.564528	SE apparent Sun	0.970439	+0.00015
+Manuscript local maximum eclipse TT 989018.564528	VSOP87D Sun	0.970284	−0.000004
+
+Conclusion: 0.9703 corresponds to the manuscript main pipeline (VSOP87D Sun + first-order aberration) at its own local-maximum instant; the difference of 0.0015 from the 0.97176 of the SE apparent-position chain originates from the 20.33″ solar-direction difference and the resulting local-maximum time difference of about 39 s, not from ΔT. The difference arises from the apparent-position difference between the solar theories (VSOP87D vs DE441) and is independent of ΔT; the two ΔT values (EM2006/SMH2016, differing by 556 s) affect the magnitude by < 0.005 (Group B 0.97671 vs Group A 0.97176, Δ = +0.00495).
+
+A.6.3  Three-Way GMST Comparison (C-3)
+
+Table A.6-4  GMST/GAST of BC2006-10-14 (two UT instants)
+
+UT	swe.sidtime0 (GAST)	ERFA gst06a (GAST)	ERFA gmst06 / astropy (GMST)
+00:00	00:20:22.701	00:18:53.824	00:18:44.317
+12:00	12:22:20.976	12:20:52.097	12:20:42.595
+
+Differences: swe − ERFA GAST = +88.88 s (+0.3703°); swe − astropy GMST = +98.38 s, of which 9.50 s is the equation of the equinoxes (GAST − GMST); astropy GMST agrees with ERFA gmst06 to within 0.001 s.
+
+Root cause: outside 1850–2050, Swiss Ephemeris automatically activates sidtime_long_term() (Simon et al. 1994 mean Earth + SE precession), which is guaranteed to agree with IERS 2010 only near 2003; at BC2006 it is offset by +88.88 s and at BC3001 by +113.57 s. This is an error of the SE long-term model, not a UT/TT parameter error; pyswisseph 2.10.3.2 does not expose an interface for switching the SIDT model. The a2/a3 modules of this repository now use ERFA gst06a.
+
+Table A.6-5  Whether the Same-Convention Error Enters Other Calls
+
+Call	Used in this repository	Conclusion
+swe.calc	Yes (for solar/lunar positions)	TT is passed, correct; does not pass through sidtime0
+swe.calc_ut	No	If used, UT must be passed; not called
+swe.sidtime0	Formerly used by a2/a3, now removed	All now use erfa.gst06a; no residual usage in the codebase
+swe_houses	No	If used, UT must be passed; not called
+swe_rise_trans	No	If used, UT must be passed; not called
+swe_solcross	No	swe_solcross passes TT and swe_solcross_ut passes UT; not called
+
+Three-item summary: final_candidate = 1; the ΔT convention that can reproduce 0.9703 = none (0.9703 belongs to the VSOP87D solar chain); the magnitude of the three-way GMST discrepancy = +88.88 s (+0.370°), with ERFA and astropy agreeing to < 0.001 s.
+
+A.7  Reproduction Procedure and Dependencies
+
+Repository: workbuddy_handoff (main@69e0c06). Dependency pinning is given in requirements.txt.
+
+Ephemeris: de441.eph is not distributed with the manuscript; for acquisition and self-check see A.0; after placing it under EPHE_PATH (default D:/ephe), first run python src/probe_ephemeris.py. Note that EPHE_PATH must be a pure ASCII path (a path containing Chinese characters makes Swiss Ephemeris silently fall back to Moshier and retflag does not include FLG_JPLEPH; measured on the present machine).
+
+A.2: python src/a2_fourstars_visibility.py.
+
+A.3: python src/a3_zhongkang_eclipse.py (matrix + window + full-timeline two-round grids; about 8–15 minutes).
+
+A.4: python src/a4_diag_coords.py.
+
+A.5: python src/a5_skyfield_crosscheck.py (Skyfield required; BSP optional).
+
+C-2: python src/c2_deltat_sensitivity.py.
+
+Table A.7-1  Dependencies and Uses
+
+Dependency	Version	Purpose	First used in
+pyswisseph	2.10.3.2	Reads DE441; solar and lunar positions	a2/a3/a4/c2
+numpy	1.26.4	Numerical computation	All scripts
+pyerfa	2.0.1.5	IAU 2006 sidereal time / precession / nutation	a2 lst_deg, a3 site_vector, c2
+skyfield	1.55	Light-time / topocentric / eclipse-magnitude geometry verification	a5
+jplephem	2.24	Reads BSP for Skyfield (optional)	a5 BSP mode
+astropy	8.0.3	C-3 three-way GMST re-check only (not a runtime dependency)	docs/核验_GMST三方对比.md
+
+The outputs and run logs of all scripts are given in run_log.txt; the CSV data are in the data/ directory (a2_fourstars_SE.csv, zhongkang_grid.csv, zhongkang_grid_full.csv).
+
+A.8  References (GB/T 7714—2015)
+
+[1] BRETAGNON P, FRANCOU G. Planetary theories in rectangular and spherical variables: VSOP87 solutions[J]. Astronomy and Astrophysics, 1988, 202: 309-315.
+
+[2] ESA. The Hipparcos and Tycho catalogues[R]. ESA SP-1200. Noordwijk: European Space Agency, 1997.
+
+[3] ESPENAK F, MEEUS J. Five millennium canon of solar eclipses: −1999 to +3000[R]. NASA/TP-2006-214141. Greenbelt: NASA Goddard Space Flight Center, 2006.
+
+[4] KUMAR A. A validated 30,000-year solar eclipse catalog: foundations for statistical eclipse identification in archaeoastronomy[DS/OL]. Zenodo, 2026. DOI: 10.5281/zenodo.19066334. Accessed: 2026-12-06.
+
+[5] PARK R S, FOLKNER W M, WILLIAMS J G, et al. The JPL planetary and lunar ephemerides DE440 and DE441[J]. The Astronomical Journal, 2021, 161(3): 105.
+
+[6] STEPHENSON F R, MORRISON L V, HOHENKERK C Y. Measurement of the Earth's rotation: 720 BC to AD 2015[J]. Proceedings of the Royal Society A, 2016, 472(2196): 20160404.
+
+[7] MORRISON L V, STEPHENSON F R. Historical values of the Earth's clock error ΔT and the calculation of eclipses[J]. Journal for the History of Astronomy, 2004, 35: 327-336.
+
+[8] SCHAEFER B E. Telescopic limiting magnitudes[J]. Publications of the Astronomical Society of the Pacific, 1990, 102: 212-225.
+
+[9] ASTRODIENST AG. Swiss Ephemeris 2.10.03[CP/OL]. https://www.astro.com/swisseph/, 2023.
+
+[10] RHODES B. Skyfield: Python library for astronomical computations, version 1.55[CP/OL]. https://rhodesmill.org/skyfield/, 2026.
+
+References
+
+[1] WANG Zhenzhong. Serpentine dragon worship and the Xia-capital hypothesis for the Erlitou site[N]. Guangming Daily, 2021-04-10(10). (in Chinese)
+
+[2] YUAN Guangkuo. On dragon worship in the Erlitou culture and its significance for the boundary between the Xia and Shang cultures[J]. Journal of Zhengzhou University (Philosophy and Social Sciences Edition), 2022, 55(6): 88-92. (in Chinese)
+
+[3] SCHAEFER B E. Telescopic limiting magnitudes[J]. Publications of the Astronomical Society of the Pacific, 1990, 102: 212.
+
+[4] STEPHENSON F R, MORRISON L V, HOHENKERK C Y. Measurement of the Earth's rotation: 720 BC to AD 2015[J]. Proceedings of the Royal Society A, 2016, 472: 20160404.
+
+[5] ESPENAK F, MEEUS J. Five millennium canon of solar eclipses: -1999 to +3000[R]. NASA Technical Publication TP-2006-214141, 2006.
+
+[6] LAZARIDIS I, PATTERSON N, ANTHONY D, et al. The genetic origin of the Indo-Europeans[J]. Nature, 2025, 639(8053): 132-142.
+
+[7] ZHOU X, SHEN H, LI Z, et al. Silkworm cultivation predating the Silk Road in southern Central Asia (2000 BCE)[J]. Science Advances, 2026, 12(30): eaec8738.
+
+Author Declaration
+
+This paper is a falsifiable archaeoastronomical hypothesis that I have completed as an independent researcher; it relies on no grant project and carries no institutional endorsement. The ephemeris back-calculations, site-coordinate comparisons, architectural-topology isomorphism analyses, ancient-DNA clues and Five-Domains gradient deductions involved in this paper, together with the full text of the paper, the ephemeris parameters, the sensitivity matrix and the source code, are hosted together in a public GitHub repository and open to third-party verification. I welcome substantive correction grounded in data, coordinates, ephemerides, archaeological materials, genomics and isotope methods; I do not accept non-substantive refutation grounded in identity, academic school, paradigm hegemony, or all-purpose convergence rhetoric. If this paper's hypothesis is ultimately falsified, I am prepared to correct it publicly; if it is partially confirmed, then the paradigm problem in the study of the early Xia capital already stands — the shift from “contesting the capital at a single point” to “searching the whole continent through archaeology” is not my claim; it is where the data point. Addendum: The scholarly community has a responsibility to respond to falsifiable hypotheses. Silence before verifiable data is not caution; it is the deadweight of unearned office. What is a scholar for, after all? To leave a fragrant name for a hundred generations, or an infamous one for ten thousand years? A single thought decides it. This is my personal reflection and is aimed at no particular group.
+
+Preprint Release Note
+
+This paper is a preprint and has not yet undergone peer review. The celestial-phenomena computations are reproducible mathematical results; the identification of Gonur Depe as the early Xia royal capital and of the South Mound as the Huaxia ancestral temple and Mingtang belongs to the working hypothesis; the ancient-DNA and tin-source clues are auxiliary parallel evidence for the flow of a wide-area network; and empirical archaeological material remains to be supplied. The paper and all computation code are hosted together on GitHub. The addendum is solely the author's personal reflection and does not form part of the paper's main argument. This paper firmly opposes the theory of a Western origin of Chinese civilization; no self-media outlet or individual may quote out of context or extract fragments for dissemination, and I reserve the right to pursue civil liability.
