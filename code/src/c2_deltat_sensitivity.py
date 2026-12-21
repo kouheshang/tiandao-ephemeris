@@ -8,6 +8,13 @@ C 组：论文主管线实际取值（a3_release/output/a3_results.csv, BC2006 �
 另做口径排查：论文主管线 0.970288 与本仓库 0.971757 的差是否来自太阳链路
 （VSOP87D 几何 + 一阶光行差 vs DE441+SE 视位置），并非 ΔT。
 """
+
+# [说明] 本文件为历史敏感性核对脚本，保留存档：
+#   其 M_MAG / M_LOCAL_UT / M_LOCAL_ALT / M_LUO_ALT 四个基线常量取自当时试算输出，
+#   与现行 V12 正文及附录 A 的任何数值无引用关系（现行数值一律由 code/src/a3_zhongkang_eclipse.py 生成）；
+#   它引用的 a3_core / a3_eclipse 与 a3_release/ 目录属旧布局，本仓库不再分发，直接运行会 ImportError；
+#   核验结论与数据见 docs/核验_DeltaT敏感性.md。
+
 import math
 import os
 import sys
