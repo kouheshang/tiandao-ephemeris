@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 预印本（英文版）
+    url: https://doi.org/10.5281/zenodo.25508807
+    about: Zenodo 归档版，含 PDF 与元数据
+  - name: 预印本（中文版）
+    url: https://doi.org/10.5281/zenodo.25530157
+    about: Zenodo 归档版，含 PDF 与元数据
