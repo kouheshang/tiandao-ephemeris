@@ -1,0 +1,49 @@
+name: 数据 / 文献纠错
+description: 指出数据、文献引用、年代或坐标口径的错误
+title: "[纠错] "
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        纠错请给出可核查的出处（原文页、表号、DOI、馆藏号等），避免仅凭印象。凡涉及坐标与年代，请说明采用的历法/坐标系口径。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 数据表数值错误
+        - 文献引用或题录错误
+        - 年代/纪年换算错误
+        - 坐标口径混用
+        - 图版与正文不一致
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: 位置
+      description: 文件名 + 行号/表号/图号 + 页码（中英文版分别注明）
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: 现在的表述
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: 应改为
+      description: 给出建议表述与依据
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 依据
+      description: 原文引文、页码、DOI 或链接；古文献请给篇名与卷次
+    validations:
+      required: true
