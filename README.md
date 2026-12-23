@@ -5,6 +5,13 @@
 **正式发布包**：[Release v12.0 · 《天道裁决》V12 中英文预印本与复现代码包](https://github.com/kouheshang/tiandao-ephemeris/releases/tag/v12.0)
 
 > **许可边界（重要）**：代码与脚本：MIT License；论文正文、图表与数据说明：CC BY-NC-ND 4.0。引用、转载或商业使用前请注明作者与 DOI；不得断章取义摘引、不得修改后发布、不得商业搬运。
+>
+> ```
+> Code and scripts: MIT License
+> Paper text, figures, tables: CC BY-NC-ND 4.0
+> ```
+>
+> 正文与图表协议全文：[`LICENSE-PAPER.md`](LICENSE-PAPER.md)；代码许可：[`LICENSE`](LICENSE)。
 
 
 预印本已发布：Zenodo，英文版 DOI `10.5281/zenodo.25508807`，中文版 DOI `10.5281/zenodo.25530157`（v12，2026-12-22，开放获取）
@@ -101,3 +108,4 @@ V12；作者 heshang kou，ORCID 0009-0007-4697-5099；预印本已发布于 Zen
 - **论文正文、图表与数据说明**（`paper/`、`figures/` 目录及本文档正文）：**CC BY-NC-ND 4.0**，与 Zenodo 两版预印本记录一致。引用请注明作者（heshang kou，ORCID 0009-0007-4697-5099）与 DOI（英文版 `10.5281/zenodo.25508807`；中文版 `10.5281/zenodo.25530157`）。允许署名、非商业地完整转载；不得修改后发布、不得断章取义摘引、不得商业搬运或二次销售。
 - **第三方组件**（pyswisseph/AGPL-3.0、JPL DE441、VSOP87、Hipparcos、Skyfield 等）：归属、使用条件与许可说明见 [`code/THIRD_PARTY_NOTICES.md`](code/THIRD_PARTY_NOTICES.md)。JPL DE441 星历文件不随仓库分发。
 - 任何一方以 MIT 名义对论文正文、图表进行的商业使用，均不构成本仓库或作者的授权。
+- **协议文件**：`LICENSE`（MIT，代码）；`LICENSE-PAPER.md`（CC BY-NC-ND 4.0，论文正文/图表，中英双语全文）。
