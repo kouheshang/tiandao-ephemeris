@@ -1,0 +1,47 @@
+name: 方法质疑
+description: 对星历回推、ΔT、可见性判据、锚点定向等方法环节提出质疑
+title: "[方法] "
+labels: ["method"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        方法质疑欢迎具体到参数与判据。若认为结论不成立，请指出哪一步的假设或阈值有问题，并给出可检验的替代做法。
+  - type: dropdown
+    id: part
+    attributes:
+      label: 涉及环节
+      options:
+        - 四仲中星判据（昏见/方位阈值）
+        - 仲康日食路径与可见带
+        - ΔT 与长期地球自转模型
+        - 恒星时/坐标口径（GMST、of-date 与 J2000）
+        - 遗址锚点与轴线定向
+        - 史料释读与年代对应
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: 论文中的主张
+      description: 引用原文段落或数值，注明中/英文版页码
+    validations:
+      required: true
+  - type: textarea
+    id: objection
+    attributes:
+      label: 你的质疑
+      description: 具体到假设、参数取值或推导步骤
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: 可检验的替代方案
+      description: 若能量化（改哪个参数、预期结果如何变化），请写出
+  - type: textarea
+    id: refs
+    attributes:
+      label: 参考文献
+      description: 支持你质疑的文献或数据源
