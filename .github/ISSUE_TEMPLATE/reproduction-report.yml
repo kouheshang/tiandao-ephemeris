@@ -1,0 +1,49 @@
+name: 复现报告
+description: 按仓库说明重跑计算，报告结果与预印本是否一致
+title: "[复现] "
+labels: ["reproduction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢复现。请尽量填全，便于定位差异是环境、输入还是代码问题。仓库同时提供 Zenodo 归档版本（DOI 10.5281/zenodo.25508807 / 10.5281/zenodo.25530157），若与本仓库 main 不同，请注明所用 commit 或 Release。
+  - type: input
+    id: commit
+    attributes:
+      label: 所用版本
+      description: commit 短哈希 / Release 标签 / Zenodo DOI 对应文件
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      description: 操作系统、Python 版本、pyswisseph / pyerfa / skyfield 版本、是否提供 DE441 BSP
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 执行步骤
+      description: 实际跑的命令与脚本顺序（可粘贴 run_log 片段）
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      description: 预印本/结果表中的对应数值或条目
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实测结果
+      description: 实际输出，含差异数值与相对误差
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: 附件与日志
+      description: 可拖入输出的 CSV、日志或截图
