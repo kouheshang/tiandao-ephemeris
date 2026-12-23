@@ -2,6 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25508807.svg)](https://doi.org/10.5281/zenodo.25508807) [![DOI 中文版](https://zenodo.org/badge/DOI/10.5281/zenodo.25530157.svg)](https://doi.org/10.5281/zenodo.25530157)
 
+**正式发布包**：[Release v12.0 · 《天道裁决》V12 中英文预印本与复现代码包](https://github.com/kouheshang/tiandao-ephemeris/releases/tag/v12.0)
+
+> **许可边界（重要）**：代码与脚本：MIT License；论文正文、图表与数据说明：CC BY-NC-ND 4.0。引用、转载或商业使用前请注明作者与 DOI；不得断章取义摘引、不得修改后发布、不得商业搬运。
+
+
 预印本已发布：Zenodo，英文版 DOI `10.5281/zenodo.25508807`，中文版 DOI `10.5281/zenodo.25530157`（v12，2026-12-22，开放获取）
 
 本仓库是预印本的随文可复现包，含四仲中星黄昏可见性与仲康日食的全部计算代码、输入数据与逐条结果表。
@@ -90,8 +95,9 @@ V12；作者 heshang kou，ORCID 0009-0007-4697-5099；预印本已发布于 Zen
 
 ### 许可与第三方声明
 
-本项目代码采用 MIT 许可证；仓库既有 `LICENSE` 原样保留。第三方组件（pyswisseph/AGPL-3.0、JPL DE441、VSOP87、Hipparcos、Skyfield 等）的归属、使用条件与许可说明见 [`code/THIRD_PARTY_NOTICES.md`](code/THIRD_PARTY_NOTICES.md)。JPL DE441 星历文件不随仓库分发。
+本仓库采用**分层许可**，请勿混用：
 
-> 原 `workbuddy_handoff` 根目录的 README.md 与 DELTA_vs_98e7d16.md 已并入本根 README，不再作为独立文件保留；`code/README.md` 是代码目录的入口导引。
-
-This repository is the reproducibility package accompanying the preprint "The Verdict of Heaven" (V12); it contains the ephemeris code, input data and per-case result tables underlying Appendix A.
+- **代码与脚本**（`code/` 目录及根目录构建、校验脚本）：**MIT License**，仓库既有 `LICENSE` 原样保留。
+- **论文正文、图表与数据说明**（`paper/`、`figures/` 目录及本文档正文）：**CC BY-NC-ND 4.0**，与 Zenodo 两版预印本记录一致。引用请注明作者（heshang kou，ORCID 0009-0007-4697-5099）与 DOI（英文版 `10.5281/zenodo.25508807`；中文版 `10.5281/zenodo.25530157`）。允许署名、非商业地完整转载；不得修改后发布、不得断章取义摘引、不得商业搬运或二次销售。
+- **第三方组件**（pyswisseph/AGPL-3.0、JPL DE441、VSOP87、Hipparcos、Skyfield 等）：归属、使用条件与许可说明见 [`code/THIRD_PARTY_NOTICES.md`](code/THIRD_PARTY_NOTICES.md)。JPL DE441 星历文件不随仓库分发。
+- 任何一方以 MIT 名义对论文正文、图表进行的商业使用，均不构成本仓库或作者的授权。
