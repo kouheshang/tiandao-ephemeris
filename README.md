@@ -1,6 +1,6 @@
 # 《天道裁决》——附录A 星历回推复现代码与预印本（版本 V12，2026-12-21）
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25508807.svg)](https://doi.org/10.5281/zenodo.25508807) [![DOI 中文版](https://zenodo.org/badge/DOI/10.5281/zenodo.25530157.svg)](https://doi.org/10.5281/zenodo.25530157)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25508806.svg)](https://doi.org/10.5281/zenodo.25508806) [![DOI 中文版](https://zenodo.org/badge/DOI/10.5281/zenodo.25530156.svg)](https://doi.org/10.5281/zenodo.25530156)
 
 **正式发布包**：[Release v12.0 · 《天道裁决》V12 中英文预印本与复现代码包](https://github.com/kouheshang/tiandao-ephemeris/releases/tag/v12.0)
 
@@ -14,7 +14,7 @@
 > 正文与图表协议全文：[`LICENSE-PAPER.md`](LICENSE-PAPER.md)；代码许可：[`LICENSE`](LICENSE)。
 
 
-预印本已发布：Zenodo，英文版 DOI `10.5281/zenodo.25508807`，中文版 DOI `10.5281/zenodo.25530157`（v12，2026-12-22，开放获取）
+预印本已发布：Zenodo，英文版 DOI `10.5281/zenodo.25508806`，中文版 DOI `10.5281/zenodo.25530156`（v12，2026-12-22，开放获取）
 
 本仓库是预印本的随文可复现包，含四仲中星黄昏可见性与仲康日食的全部计算代码、输入数据与逐条结果表。
 
@@ -48,7 +48,7 @@ BC2006-10-14 全球食甚 TD 00:40:01.2 / UT 11:31:07.2；γ=0.84457；哥诺尔
 
 ## 版本与引用
 
-V12；作者 heshang kou，ORCID 0009-0007-4697-5099；预印本已发布于 Zenodo（英文版 DOI `10.5281/zenodo.25508807`，中文版 DOI `10.5281/zenodo.25530157`）。本包为工作假说预印本的配套材料，非同行评议出版物。引用元数据见 [`CITATION.cff`](CITATION.cff)。
+V12；作者 heshang kou，ORCID 0009-0007-4697-5099；预印本已发布于 Zenodo（英文版 DOI `10.5281/zenodo.25508806`，中文版 DOI `10.5281/zenodo.25530156`）。本包为工作假说预印本的配套材料，非同行评议出版物。引用元数据见 [`CITATION.cff`](CITATION.cff)。
 
 ## 环境、数据与已知边界（原代码包 README 并入）
 
